@@ -8,7 +8,7 @@ export const ago = (iso) => {
 
 export const FEE_WARNING = 'Never pay to get a job. Employers on this site may not ask applicants for any fee. Report anyone who does.'
 
-const colours = ['bg-[#1f4d3a]', 'bg-[#c2562b]', 'bg-[#b8872b]', 'bg-[#3f7d6b]', 'bg-[#8a4b5c]']
+const colours = ['bg-[#0e7c7b]', 'bg-[#d6453a]', 'bg-[#b8872b]', 'bg-[#3f7d6b]', 'bg-[#8a4b5c]']
 export const Logo = ({ name, big }) => <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-2xl font-bold text-white ${big ? 'size-16 text-3xl' : 'size-12 text-xl'} ${colours[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % colours.length]}`}>{name[0]}</span>
 
 export const Pill = ({ children, tone = 'bg-field' }) => <span className={`rounded-full px-3 py-1 text-xs font-semibold ${tone}`}>{children}</span>

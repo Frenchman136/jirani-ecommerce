@@ -2,11 +2,11 @@ import { art } from '../art'
 
 // The same soft gradients as the home page, so inner pages belong to the same site.
 export const TINTS = {
-  sage: 'from-[#eef3e2] to-[#d3e1b8]',
-  sand: 'from-[#f3efe4] to-[#ddd3b8]',
-  apricot: 'from-[#fbefe0] to-[#f2d3a8]',
-  clay: 'from-[#f8e9e1] to-[#eec5b0]',
-  mint: 'from-[#e6efe9] to-[#bcd5c6]',
+  sage: 'from-[#e8f4f3] to-[#bfe0de]',
+  sand: 'from-[#efeee6] to-[#d8d6c4]',
+  apricot: 'from-[#fdeee9] to-[#f2d3a8]',
+  clay: 'from-[#fde8e4] to-[#f8c8c1]',
+  mint: 'from-[#e3f0ef] to-[#b5dcd9]',
 }
 
 // A page opener: small label, big serif title, one line of help, optional controls, and 3D art on the right.

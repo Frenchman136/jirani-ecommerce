@@ -41,7 +41,7 @@ function HowItWorks() {
       <ol className="grid gap-6 md:grid-cols-3 md:gap-10">
         {steps.map(([, title, text], i) => (
           <li key={title}>
-            <p className="font-display text-4xl font-bold text-[#f0b497]">{i + 1}</p>
+            <p className="font-display text-4xl font-bold text-[#f5a89f]">{i + 1}</p>
             <p className="mt-1 text-lg font-bold">{title}</p>
             <p className="text-sm text-white/80">{text}</p>
           </li>
@@ -58,7 +58,7 @@ function Promo({ to, tint, label, title, text, action, icon, image }) {
         <p className="text-xs font-semibold tracking-wide text-muted uppercase">{label}</p>
         <h2 className="max-w-xs text-xl font-bold tracking-tight md:text-2xl">{title}</h2>
         <p className="max-w-xs text-sm text-muted">{text}</p>
-        <span className="mt-3 flex min-h-11 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-sm transition group-hover:bg-[#173a2b]">{action}</span>
+        <span className="mt-3 flex min-h-11 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-sm transition group-hover:bg-[#0a5f5e]">{action}</span>
       </div>
       {image ? <img src={art(image)} alt="" loading="lazy" className="tilt h-32 w-auto max-w-[45%] shrink-0 object-contain drop-shadow-xl" /> : <span aria-hidden="true" className="hidden size-28 shrink-0 items-center justify-center rounded-full bg-white/60 text-brand sm:flex"><Icon name={icon} size={52} /></span>}
     </Link>
@@ -131,8 +131,8 @@ export default function Home() {
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         <Promo to="/ride" tint="bg-[#e6eef0]" label="Transport" title="Need a ride or a haul?" text="Boda, taxi, pickup or truck from a verified driver near you." action="Book a ride" icon="Ride" image="scooterphone" />
-        <Promo to="/post-job" tint="bg-[#eef3e2]" label="Services" title="Need something fixed or cleaned?" text="Send a photo and compare prices from verified providers." action="Get quotes" icon="Repairs" />
-        <Promo to="/jobs" tint="bg-[#fbefe0]" label="Jobs" title="Looking for work, or workers?" text="See jobs from businesses and neighbours near you." action="See jobs" icon="Briefcase" image="jobman" />
+        <Promo to="/post-job" tint="bg-[#e8f4f3]" label="Services" title="Need something fixed or cleaned?" text="Send a photo and compare prices from verified providers." action="Get quotes" icon="Repairs" />
+        <Promo to="/jobs" tint="bg-[#fdeee9]" label="Jobs" title="Looking for work, or workers?" text="See jobs from businesses and neighbours near you." action="See jobs" icon="Briefcase" image="jobman" />
       </div>
       {ESTATES.includes(location) && <Row title={`In ${location}`} items={of((i) => i.seller.area === location)} />}
       <Row title="Near you" items={of((i) => i.type === 'product')} to="/browse?type=product" />

@@ -19,7 +19,7 @@ export default function Jobs() {
           <h1 className="text-2xl font-bold tracking-tight md:text-4xl">Jobs</h1>
           <p className="text-sm text-muted md:text-base">Work from shops and businesses near {location}.</p>
         </div>
-        <Link to="/post-vacancy" className="flex min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-[#173a2b]">Post a vacancy</Link>
+        <Link to="/post-vacancy" className="flex min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-[#0a5f5e]">Post a vacancy</Link>
       </div>
       <div className="flex flex-col gap-2 md:flex-row md:items-center">
         <input type="search" aria-label="Search jobs" placeholder="Search jobs, for example rider or cashier" value={q} onChange={(e) => setQ(e.target.value)} className="min-h-11 w-full rounded-full bg-white px-5 ring-1 ring-line md:max-w-sm" />

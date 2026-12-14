@@ -19,7 +19,7 @@ function CustomerWallet() {
   const [qr, setQr] = useState(false)
   const [svg, setSvg] = useState('')
   useEffect(() => {
-    if (qr) QRCode.toString(`jirani:pay:${user.id}`, { type: 'svg', margin: 1, color: { dark: '#1f4d3a', light: '#ffffff' } }).then(setSvg)
+    if (qr) QRCode.toString(`jirani:pay:${user.id}`, { type: 'svg', margin: 1, color: { dark: '#0e7c7b', light: '#ffffff' } }).then(setSvg)
   }, [qr, user.id])
   if (loading) return <Loading />
   const add = async (e) => {

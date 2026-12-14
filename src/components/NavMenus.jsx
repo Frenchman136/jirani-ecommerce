@@ -151,7 +151,7 @@ export function GroupNav() {
 export function AccountMenu() {
   const { user, mode } = useApp()
   const { open, setOpen, box } = usePopup()
-  if (!user) return <Link to="/sign-in" className="hidden min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-[#173a2b] lg:flex">Sign in</Link>
+  if (!user) return <Link to="/sign-in" className="hidden min-h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-[#0a5f5e] lg:flex">Sign in</Link>
   const links = [
     ['/orders', 'Orders'], ['/notifications', 'Notifications'], ['/requests', 'Service requests'], ['/saved', 'Saved items'], ['/my-vacancies', 'Your vacancies'],
     ['/wallet', 'Wallet'], (mode === 'seller' || mode === 'provider') && ['/dashboard', mode === 'seller' ? 'Seller dashboard' : 'Your services'],

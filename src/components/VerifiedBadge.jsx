@@ -1,6 +1,6 @@
 import { badgesOf } from '../config'
 
-const COLOURS = ['', '#7d8f84', '#2f8a5b', '#1f4d3a', '#c9962b']
+const COLOURS = ['', '#7d8f84', '#2f8a5b', '#0e7c7b', '#c9962b']
 export const levelOf = (seller) => badgesOf(seller).reduce((n, b, i) => (b.earned ? i + 1 : n), 0)
 
 // A scalloped seal with a check. Its colour shows how much has been checked (1 to 4), and the full wording is in the label.

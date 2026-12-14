@@ -12,7 +12,7 @@ import { money } from '../config'
 function Tile({ to, icon, title, text }) {
   return (
     <Link to={to} className="flex items-center gap-4 rounded-3xl bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lg">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#eef3e2] text-brand"><Icon name={icon} /></span>
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#e8f4f3] text-brand"><Icon name={icon} /></span>
       <span className="min-w-0">
         <span className="block font-bold">{title}</span>
         <span className="block text-sm text-muted">{text}</span>

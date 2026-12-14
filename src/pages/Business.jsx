@@ -48,7 +48,7 @@ export default function Business() {
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
       <Card className="overflow-hidden !p-0">
-        <div className="flex h-28 items-center justify-end bg-gradient-to-r from-[#eef3e2] to-[#d3e1b8] px-8 md:h-40"><img src={art(shop ? 'shop' : 'toolbox')} alt="" className="h-20 object-contain drop-shadow-xl md:h-28" /></div>
+        <div className="flex h-28 items-center justify-end bg-gradient-to-r from-[#e8f4f3] to-[#bfe0de] px-8 md:h-40"><img src={art(shop ? 'shop' : 'toolbox')} alt="" className="h-20 object-contain drop-shadow-xl md:h-28" /></div>
         <div className="flex flex-col gap-3 p-5 pt-0">
           <div className="-mt-10 flex items-end justify-between gap-3">
             {b.logo
@@ -72,7 +72,7 @@ export default function Business() {
       </Card>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="bg-gradient-to-br from-[#eef3e2] to-[#d3e1b8]">
+        <Card className="bg-gradient-to-br from-[#e8f4f3] to-[#bfe0de]">
           <h2 className="text-xl font-bold">What was checked</h2>
           <ul className="mt-3 flex flex-col gap-3">
             {badges.map((x) => (
@@ -83,7 +83,7 @@ export default function Business() {
             ))}
           </ul>
         </Card>
-        <Card className="flex flex-col gap-2 bg-gradient-to-br from-[#f3efe4] to-[#ddd3b8]">
+        <Card className="flex flex-col gap-2 bg-gradient-to-br from-[#efeee6] to-[#d8d6c4]">
           <h2 className="text-xl font-bold">Opening hours</h2>
           {status ? (
             <>

@@ -9,8 +9,8 @@ import VerifiedBadge from './VerifiedBadge'
 
 // Buttons are rounded squares; round pills are kept for filters, tabs and tags so the two never look alike.
 const styles = {
-  primary: 'bg-brand text-white shadow-sm hover:bg-[#173a2b]',
-  accent: 'bg-accent text-white shadow-sm hover:bg-[#a84822]',
+  primary: 'bg-brand text-white shadow-sm hover:bg-[#0a5f5e]',
+  accent: 'bg-accent text-white shadow-sm hover:bg-[#b8372d]',
   secondary: 'bg-white text-brand ring-1 ring-inset ring-brand/30 hover:bg-brand/5',
   danger: 'bg-white text-bad ring-1 ring-inset ring-bad/30 hover:bg-bad-bg',
 }
@@ -67,7 +67,7 @@ export function Status({ value }) {
   return <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${tones[tone]}`}>{label}</span>
 }
 
-const tints = ['from-[#eef3e2] to-[#dbe6c7]', 'from-[#fbefe0] to-[#f4d9b8]', 'from-[#f8e9e1] to-[#efcfbf]', 'from-[#f3efe4] to-[#e4dcc6]']
+const tints = ['from-[#e8f4f3] to-[#cfe7e5]', 'from-[#fdeee9] to-[#f4d9b8]', 'from-[#fde8e4] to-[#f9d3cd]', 'from-[#efeee6] to-[#e4dcc6]']
 const tintOf = (id) => tints[[...id].reduce((s, c) => s + c.charCodeAt(0), 0) % 4]
 
 const BIG = new Set(['cement', 'tools', 'bread-loaf', 'tablet', 'car-batteries', 'charger-set', 'powerbank', 'earphones-blue', 'veh-boda', 'veh-taxi', 'veh-pickup', 'veh-truck', 'washer', 'cleaning-bucket', 'paint-cans', 'electrical', 'pipes', 'headphones-jbl', 'smartwatch', 'bag-black', 'appliances', 'cleaners', 'wood-furniture', 'quilts', 'kitchen-set', 'eggs', 'beef']) // cut-out photos fill more of the card than the small icons
