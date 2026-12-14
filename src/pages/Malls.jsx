@@ -43,14 +43,14 @@ export default function Malls() {
   const navigate = useNavigate()
   const { data, loading } = useData(() => getMalls({ near: location, within }), [location, within])
   const set = (patch) => setParams({ within: String(within), view, ...patch }, { replace: true })
-  const chip = (on) => `min-h-10 rounded-full px-4 text-sm font-semibold transition ${on ? 'bg-brand text-white shadow-sm' : 'bg-white/80 hover:bg-white'}`
+  const chip = (on) => `min-h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-sm md:min-h-10 md:px-4 font-semibold transition ${on ? 'bg-brand text-white shadow-sm' : 'bg-white/80 hover:bg-white'}`
   const applyCustom = (e) => { e.preventDefault(); const n = Number(custom); if (n >= 1 && n <= 100) { set({ within: String(Math.round(n)) }); setCustom('') } }
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
       <PageHero eyebrow="Markets" title="Everything near you, in one market" text={`Every shop, provider and job within a few kilometres of ${location}, gathered in one place.`} image="mall" tint="sage">
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Distance">
+        <div className="no-bar flex items-center gap-2 overflow-x-auto md:flex-wrap" role="group" aria-label="Distance">
           {MALL_DISTANCES.map((d) => <button key={d} type="button" aria-pressed={within === d} className={chip(within === d)} onClick={() => set({ within: String(d) })}>Within {d} km</button>)}
-          <form onSubmit={applyCustom} className="flex items-center gap-1.5">
+          <form onSubmit={applyCustom} className="hidden items-center gap-1.5 md:flex">
             <input aria-label="Custom distance in km" inputMode="numeric" placeholder="Other km" value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, ''))} className="min-h-10 w-24 rounded-full bg-white/80 px-4 text-sm" />
             {custom && <button className={chip(false)}>Go</button>}
           </form>

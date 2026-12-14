@@ -9,12 +9,12 @@ import VerifiedBadge from './VerifiedBadge'
 
 // Buttons are rounded squares; round pills are kept for filters, tabs and tags so the two never look alike.
 const styles = {
-  primary: 'bg-brand text-white shadow-sm hover:bg-[#0f43a3]',
-  accent: 'bg-accent text-[#09265d] shadow-sm hover:bg-[#e66d00]',
+  primary: 'bg-brand text-white md:shadow-sm hover:bg-[#0f43a3]',
+  accent: 'bg-accent text-[#09265d] md:shadow-sm hover:bg-[#e66d00]',
   secondary: 'bg-white text-brand ring-1 ring-inset ring-brand/30 hover:bg-brand/5',
   danger: 'bg-white text-bad ring-1 ring-inset ring-bad/30 hover:bg-bad-bg',
 }
-const sizes = { md: 'min-h-10 rounded-lg px-5', sm: 'min-h-9 rounded-lg px-4' }
+const sizes = { md: 'min-h-9 rounded-lg px-4 md:min-h-10 md:px-5', sm: 'min-h-8 rounded-lg px-3 text-xs md:min-h-9 md:px-4 md:text-sm' }
 
 export function Button({ to, variant = 'primary', size = 'md', className = '', ...props }) {
   const cls = `press inline-flex items-center justify-center gap-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-50 ${sizes[size]} ${styles[variant]} ${className}`
@@ -38,7 +38,7 @@ export const Page = ({ title, subtitle, narrow, image, tint, eyebrow, children }
       ? <PageHero eyebrow={eyebrow} title={title} text={subtitle} image={image} tint={tint} />
       : <div>
         <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
-        {subtitle && <p className="text-muted">{subtitle}</p>}
+        {subtitle && <p className="hidden text-muted md:block">{subtitle}</p>}
       </div>}
     {narrow ? <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">{children}</div> : children}
   </div>

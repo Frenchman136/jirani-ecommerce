@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 const toggles = [['open', '1', 'Open now'], ['rating', '4', '4 stars and up'], ['within', '1', 'Within 1 km']]
-const choice = (on) => `flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition ${on ? 'bg-brand text-white' : 'bg-field text-ink'}`
+const choice = (on) => `flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition ${on ? 'bg-brand text-white' : 'bg-field text-ink'}`
 
 // Phones only: one Filters button that opens a bottom sheet, instead of a long row of chips. Every tap applies at once.
 export default function FilterSheet({ params, set, groupFilters = [], count }) {
@@ -27,7 +27,7 @@ export default function FilterSheet({ params, set, groupFilters = [], count }) {
 
   return (
     <div className="lg:hidden">
-      <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} className="flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold">
+      <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} className="flex min-h-9 items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
         Filters{active > 0 && <span className="flex size-5 items-center justify-center rounded-full bg-brand text-xs text-white">{active}</span>}
       </button>

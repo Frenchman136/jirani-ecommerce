@@ -36,7 +36,7 @@ const boxes = [['Groceries near you', 'food'], ['For your home', 'home'], ['Home
 const steps = [['', 'Find it nearby', 'Browse verified shops, providers and jobs close to you.'], ['', 'Pay safely', 'Your payment is held. The seller can see it but cannot withdraw it yet.'], ['', 'Release when happy', 'A rider brings it, you confirm, and the seller is paid.']]
 function HowItWorks() {
   return (
-    <section aria-label="How it works" className="rounded-[2rem] bg-brand px-6 py-8 text-white md:px-10">
+    <section aria-label="How it works" className="hidden rounded-[2rem] bg-brand px-6 py-8 text-white md:block md:px-10">
       <h2 className="mb-6 text-2xl font-bold tracking-tight md:text-3xl">How Jirani works</h2>
       <ol className="grid gap-6 md:grid-cols-3 md:gap-10">
         {steps.map(([, title, text], i) => (
@@ -76,8 +76,12 @@ function NearbyMalls() {
         <h2 className="text-xl font-bold tracking-tight">Markets near you</h2>
         <Link to="/markets" className="text-sm font-semibold text-brand">Change distance or see map</Link>
       </div>
-      <p className="mb-3 text-sm text-muted">A market gathers every shop, provider and job within a few kilometres of a place.</p>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{data.slice(0, 3).map((m, i) => <MallCard key={m.id} mall={m} index={i} />)}</div>
+      <p className="mb-3 hidden text-sm text-muted md:block">A market gathers every shop, provider and job within a few kilometres of a place.</p>
+      <div className="no-bar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+        {data.slice(0, 3).map((m, i) => (
+          <div key={m.id} className="w-64 shrink-0 snap-start sm:w-auto"><MallCard mall={m} index={i} /></div>
+        ))}
+      </div>
     </section>
   )
 }
@@ -129,7 +133,7 @@ export default function Home() {
           <Box key={title} title={title} items={items.filter((i) => GROUPS.find((g) => g.id === id).categories.includes(i.category))} to={`/c/${id}`} />
         ))}
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="hidden gap-4 md:grid md:grid-cols-3">
         <Promo to="/ride" tint="bg-[#e6eef0]" label="Transport" title="Need a ride or a haul?" text="Boda, taxi, pickup or truck from a verified driver near you." action="Book a ride" icon="Ride" image="scooterphone" />
         <Promo to="/post-job" tint="bg-[#eaf2ff]" label="Services" title="Need something fixed or cleaned?" text="Send a photo and compare prices from verified providers." action="Get quotes" icon="Repairs" />
         <Promo to="/jobs" tint="bg-[#fff1e3]" label="Jobs" title="Looking for work, or workers?" text="See jobs from businesses and neighbours near you." action="See jobs" icon="Briefcase" image="jobman" />

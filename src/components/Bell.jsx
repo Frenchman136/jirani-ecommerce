@@ -19,7 +19,7 @@ export default function Bell() {
   }, [user, pathname])
   if (!user) return null
   return (
-    <Link to="/notifications" aria-label={unread ? `Notifications, ${unread} new` : 'Notifications'} className="relative flex size-11 items-center justify-center">
+    <Link to="/notifications" aria-label={unread ? `Notifications, ${unread} new` : 'Notifications'} className="relative flex size-10 items-center justify-center md:size-11">
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15L6 17zM10 21h4" /></svg>
       {unread > 0 && <span aria-hidden="true" className="absolute top-1 right-0.5 flex min-w-5 items-center justify-center rounded-full bg-bad px-1 text-[11px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}
     </Link>

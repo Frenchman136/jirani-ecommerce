@@ -80,7 +80,7 @@ export default function Layout() {
       {pathname === '/' && (
         <div className="print:hidden border-b border-line bg-white lg:hidden">
           <nav aria-label="More from Jirani" className="mx-auto grid max-w-7xl grid-cols-4 border-t border-line text-center lg:hidden">
-            {[['/markets', 'Markets'], ['/ride', 'Rides'], ['/jobs', 'Jobs'], ['/post-job', 'Get quotes']].map(([to, label]) => <Link key={to} to={to} className="flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-brand whitespace-nowrap">{label}</Link>)}
+            {[['/markets', 'Markets'], ['/ride', 'Rides'], ['/jobs', 'Jobs'], ['/post-job', 'Get quotes']].map(([to, label]) => <Link key={to} to={to} className="flex min-h-10 items-center justify-center px-2 text-sm font-semibold text-brand whitespace-nowrap">{label}</Link>)}
           </nav>
         </div>
       )}

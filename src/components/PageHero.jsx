@@ -17,7 +17,7 @@ export default function PageHero({ eyebrow, title, text, image, tint = 'sage', e
         <div className="flex min-w-0 flex-col gap-2">
           {eyebrow && <p className="hidden text-xs font-bold tracking-[0.18em] text-brand uppercase md:block">{eyebrow}</p>}
           <h1 className="max-w-2xl text-2xl font-bold tracking-tight md:text-5xl">{title}</h1>
-          {text && <p className="max-w-xl text-sm text-muted md:text-lg md:text-ink/70">{text}</p>}
+          {text && <p className="hidden max-w-xl text-muted md:block md:text-lg md:text-ink/70">{text}</p>}
           {children && <div className="mt-2">{children}</div>}
         </div>
         {image && <img src={art(image)} alt="" className="hidden h-24 w-auto max-w-[42%] shrink-0 object-contain drop-shadow-xl md:block md:h-44" />}

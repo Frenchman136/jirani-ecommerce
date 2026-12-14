@@ -43,7 +43,7 @@ export default function Browse() {
     setParams(next)
   }
   const title = category || active?.name || (type === 'service' ? 'Services' : type === 'product' ? 'Products' : 'Everything')
-  const pill = (on) => `min-h-11 shrink-0 rounded-full px-4 text-left text-sm font-semibold lg:rounded-xl ${on ? 'bg-ink text-white' : 'bg-white lg:bg-transparent lg:hover:bg-field'}`
+  const pill = (on) => `min-h-9 shrink-0 rounded-full px-3 text-left text-sm font-semibold md:min-h-11 md:px-4 lg:rounded-xl ${on ? 'bg-ink text-white' : 'bg-white lg:bg-transparent lg:hover:bg-field'}`
 
   return (
     <div className="fade-in mx-auto max-w-7xl px-3 py-4 md:px-4">
@@ -63,7 +63,7 @@ export default function Browse() {
           {active ? (
             // Inside a department only that department is listed, so the menu filters what you are looking at.
             <>
-              <button onClick={() => set({ group: null, category: null, type: null })} className="min-h-11 shrink-0 rounded-full px-4 text-left text-sm font-semibold text-brand lg:rounded-xl lg:hover:bg-field">‹ All departments</button>
+              <button onClick={() => set({ group: null, category: null, type: null })} className="min-h-9 shrink-0 rounded-full px-3 text-left text-sm font-semibold text-brand md:min-h-11 md:px-4 lg:rounded-xl lg:hover:bg-field">‹ All departments</button>
               <p className="hidden px-4 pt-1 font-display text-lg font-bold lg:block">{active.short}</p>
               <button aria-pressed={!category && !attrs[sk]} onClick={() => set({ category: null, [`a_${sk}`]: null })} className={pill(!category && !attrs[sk])}>All {active.short.toLowerCase()}</button>
               {(tree.data?.find((g) => g.id === active.id)?.categories || []).map((c) => (

@@ -91,7 +91,7 @@ function OffersSlider() {
             <div className="flex min-w-0 flex-col items-start gap-3">
               <p className="text-xs font-bold tracking-widest text-brand uppercase">Offer</p>
               <p className="font-display text-xl leading-tight font-bold md:text-2xl">{title}</p>
-              <Link to={to} className="flex min-h-10 items-center whitespace-nowrap rounded-full bg-white px-4 text-sm font-semibold text-brand ring-1 ring-black/5 transition hover:bg-brand hover:text-white">{action}<span aria-hidden="true" className="ml-1">›</span></Link>
+              <Link to={to} className="flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-3.5 text-sm font-semibold text-brand ring-1 ring-black/5 transition hover:bg-brand hover:text-white">{action}<span aria-hidden="true" className="ml-1">›</span></Link>
             </div>
             <img src={art(icon)} alt="" className="h-20 w-auto max-w-[36%] shrink-0 object-contain drop-shadow-lg md:h-24" />
           </li>

@@ -1,5 +1,5 @@
 export default function Quantity({ value, onStep, max, label }) {
-  const btn = 'size-11 rounded-full bg-field text-xl font-semibold'
+  const btn = 'size-9 rounded-full bg-field text-lg font-semibold md:size-11 md:text-xl'
   return (
     <div role="group" aria-label={`Quantity${label ? ` of ${label}` : ''}`} className="flex items-center gap-2">
       <button type="button" className={btn} aria-label="Decrease quantity" disabled={value <= 1} onClick={() => onStep(-1)}>−</button>

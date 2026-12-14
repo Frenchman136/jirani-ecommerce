@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 const toggles = [['open', '1', 'Open now'], ['rating', '4', '4 stars and up'], ['within', '1', 'Within 1 km']]
-const chip = (on) => `flex min-h-11 shrink-0 items-center gap-1 rounded-full px-4 text-sm font-semibold transition active:scale-95 ${on ? 'bg-brand text-white' : 'bg-white hover:bg-white/70'}`
+const chip = (on) => `flex min-h-9 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold transition active:scale-95 md:min-h-11 md:px-4 ${on ? 'bg-brand text-white' : 'bg-white hover:bg-white/70'}`
 
 // One chip that opens a small panel next to it. The panel is fixed so a sideways-scrolling row cannot clip it.
 function Pop({ label, on, children }) {
