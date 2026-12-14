@@ -44,12 +44,12 @@ export default function Listing() {
   }
 
   return (
-    <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
-      <p className="text-sm text-muted"><Link to="/" className="text-brand">Home</Link> / <Link to={`/browse?type=${item.type}&category=${item.category}`} className="text-brand">{item.category}</Link> / {item.name}</p>
+    <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 pb-28 md:px-4 md:pb-4">
+      <p className="hidden text-sm text-muted md:block"><Link to="/" className="text-brand">Home</Link> / <Link to={`/browse?type=${item.type}&category=${item.category}`} className="text-brand">{item.category}</Link> / {item.name}</p>
 
       {/* Phone: one column. Tablet: two. Desktop: photos, details, buy box. */}
       <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)]">
-        <div className="min-w-0 rounded-3xl bg-white p-3"><Gallery key={item.id} item={item} /></div>
+        <div className="-mx-3 -mt-4 min-w-0 bg-white p-0 md:mx-0 md:mt-0 md:rounded-3xl md:p-3"><Gallery key={item.id} item={item} /></div>
 
         <div className="flex min-w-0 flex-col gap-4">
           <Card className="flex flex-col gap-2">
@@ -73,7 +73,7 @@ export default function Listing() {
             <h2 className="mt-2 font-bold">About this {product ? 'item' : 'service'}</h2>
             <p className="text-muted">{item.description}</p>
           </Card>
-          <Card className="bg-gradient-to-br from-[#eaf2ff] to-[#cfe0ff]">
+          <Card className="md:bg-gradient-to-br md:from-[#eaf2ff] md:to-[#cfe0ff]">
             <p className="font-bold">{item.seller.name}</p>
             <p className="text-sm text-muted">{item.seller.area}{item.seller.area === location && ' · Your estate'}</p>
             <p className={`text-sm font-semibold ${hours ? (hours.open ? 'text-ok' : 'text-held') : 'text-muted'}`}>{hours ? hours.label : 'By appointment'}</p>
@@ -91,10 +91,12 @@ export default function Listing() {
                 {hours && !hours.open && <p className="rounded-xl bg-field p-3 text-sm">{item.seller.name} is closed now. You can still order. They will see it when they open.</p>}
                 <p className={`font-semibold ${item.stock > 3 ? 'text-ok' : 'text-held'}`}>{item.stock === 0 ? 'Out of stock' : item.stock <= 3 ? `Only ${item.stock} left` : `${item.stock} in stock`}</p>
                 {item.stock > 0 && <Quantity value={qty} max={item.stock} onStep={(step) => choose({ qty: qty + step })} />}
-                <Button disabled={item.stock === 0 || (item.options && !option)} onClick={() => addToCart(item, option, qty)}>
-                  {item.options && !option ? `Choose a ${item.options.label.toLowerCase()}` : 'Add to cart'}
-                </Button>
-                <Button to="/cart" variant="secondary">View cart</Button>
+                <div className="hidden flex-col gap-3 md:flex">
+                  <Button disabled={item.stock === 0 || (item.options && !option)} onClick={() => addToCart(item, option, qty)}>
+                    {item.options && !option ? `Choose a ${item.options.label.toLowerCase()}` : 'Add to cart'}
+                  </Button>
+                  <Button to="/cart" variant="secondary">View cart</Button>
+                </div>
               </>
             ) : (
               <form onSubmit={book} className="flex flex-col gap-3">
@@ -110,6 +112,18 @@ export default function Listing() {
           </Card>
         </aside>
       </div>
+
+      {product && (
+        <div className="fixed inset-x-0 bottom-[3.6rem] z-20 flex items-center gap-3 border-t border-line bg-white px-4 py-2 md:hidden">
+          <div className="min-w-0">
+            <p className="text-xl leading-tight font-bold">{money(item.price)}</p>
+            <Link to="/cart" className="text-sm font-semibold text-brand">View cart</Link>
+          </div>
+          <Button className="flex-1" disabled={item.stock === 0 || (item.options && !option)} onClick={() => addToCart(item, option, qty)}>
+            {item.options && !option ? `Choose a ${item.options.label.toLowerCase()}` : 'Add to cart'}
+          </Button>
+        </div>
+      )}
 
       <section aria-label="Ratings and reviews">
         <h2 className="mb-3 text-xl font-bold tracking-tight">Ratings and reviews</h2>
