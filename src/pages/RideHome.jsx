@@ -13,7 +13,7 @@ function VehicleCard({ t }) {
   const low = data?.length ? Math.min(...data.map((d) => d.minFare)) : null
   return (
     <Link to={`/ride/${t.id}`} className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-      <span className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-[#fdeee9] to-[#f2d3a8] p-4">
+      <span className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-[#fff1e3] to-[#ffc999] p-4">
         <img src={art(t.art)} alt="" loading="lazy" className="size-full object-contain drop-shadow-xl transition duration-500 group-hover:scale-105" />
       </span>
       <span className="flex flex-col gap-1 p-4">

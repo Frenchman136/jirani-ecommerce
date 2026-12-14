@@ -41,7 +41,7 @@ function HowItWorks() {
       <ol className="grid gap-6 md:grid-cols-3 md:gap-10">
         {steps.map(([, title, text], i) => (
           <li key={title}>
-            <p className="font-display text-4xl font-bold text-[#f5a89f]">{i + 1}</p>
+            <p className="font-display text-4xl font-bold text-[#ffbf80]">{i + 1}</p>
             <p className="mt-1 text-lg font-bold">{title}</p>
             <p className="text-sm text-white/80">{text}</p>
           </li>
@@ -58,7 +58,7 @@ function Promo({ to, tint, label, title, text, action, icon, image }) {
         <p className="text-xs font-semibold tracking-wide text-muted uppercase">{label}</p>
         <h2 className="max-w-xs text-xl font-bold tracking-tight md:text-2xl">{title}</h2>
         <p className="max-w-xs text-sm text-muted">{text}</p>
-        <span className="mt-3 flex min-h-11 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-sm transition group-hover:bg-[#0a5f5e]">{action}</span>
+        <span className="mt-3 flex min-h-11 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-sm transition group-hover:bg-[#0f43a3]">{action}</span>
       </div>
       {image ? <img src={art(image)} alt="" loading="lazy" className="tilt h-32 w-auto max-w-[45%] shrink-0 object-contain drop-shadow-xl" /> : <span aria-hidden="true" className="hidden size-28 shrink-0 items-center justify-center rounded-full bg-white/60 text-brand sm:flex"><Icon name={icon} size={52} /></span>}
     </Link>
@@ -71,12 +71,12 @@ function NearbyMalls() {
   const { data } = useData(() => getMalls({ near: location, within: 10 }), [location])
   if (!data?.length) return null
   return (
-    <section aria-label="Virtual malls near you" className="rounded-3xl bg-white p-4">
+    <section aria-label="Markets near you" className="rounded-3xl bg-white p-4">
       <div className="mb-1 flex flex-wrap items-center gap-x-3">
-        <h2 className="text-xl font-bold tracking-tight">Virtual malls near you</h2>
-        <Link to="/malls" className="text-sm font-semibold text-brand">Change distance or see map</Link>
+        <h2 className="text-xl font-bold tracking-tight">Markets near you</h2>
+        <Link to="/markets" className="text-sm font-semibold text-brand">Change distance or see map</Link>
       </div>
-      <p className="mb-3 text-sm text-muted">A mall gathers every shop, provider and job within a few kilometres of a place.</p>
+      <p className="mb-3 text-sm text-muted">A market gathers every shop, provider and job within a few kilometres of a place.</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{data.slice(0, 3).map((m, i) => <MallCard key={m.id} mall={m} index={i} />)}</div>
     </section>
   )
@@ -120,7 +120,7 @@ export default function Home() {
       <section aria-label="Shop by category" className="rounded-3xl bg-white p-4 md:p-5">
         <h2 className="mb-3 font-display text-2xl font-bold">Shop by category</h2>
         <div className="grid grid-cols-4 gap-x-3 gap-y-4 sm:grid-cols-7">
-          {GROUPS.map((g, i) => <CategoryTile key={g.id} index={i} to={`/c/${g.id}`} name={g.short} art={g.art} />)}
+          {GROUPS.map((g, i) => <CategoryTile round key={g.id} index={i} to={`/c/${g.id}`} name={g.short} art={g.art} />)}
         </div>
       </section>
       <NearbyMalls />
@@ -131,8 +131,8 @@ export default function Home() {
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         <Promo to="/ride" tint="bg-[#e6eef0]" label="Transport" title="Need a ride or a haul?" text="Boda, taxi, pickup or truck from a verified driver near you." action="Book a ride" icon="Ride" image="scooterphone" />
-        <Promo to="/post-job" tint="bg-[#e8f4f3]" label="Services" title="Need something fixed or cleaned?" text="Send a photo and compare prices from verified providers." action="Get quotes" icon="Repairs" />
-        <Promo to="/jobs" tint="bg-[#fdeee9]" label="Jobs" title="Looking for work, or workers?" text="See jobs from businesses and neighbours near you." action="See jobs" icon="Briefcase" image="jobman" />
+        <Promo to="/post-job" tint="bg-[#eaf2ff]" label="Services" title="Need something fixed or cleaned?" text="Send a photo and compare prices from verified providers." action="Get quotes" icon="Repairs" />
+        <Promo to="/jobs" tint="bg-[#fff1e3]" label="Jobs" title="Looking for work, or workers?" text="See jobs from businesses and neighbours near you." action="See jobs" icon="Briefcase" image="jobman" />
       </div>
       {ESTATES.includes(location) && <Row title={`In ${location}`} items={of((i) => i.seller.area === location)} />}
       <Row title="Near you" items={of((i) => i.type === 'product')} to="/browse?type=product" />

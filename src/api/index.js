@@ -247,7 +247,7 @@ export function getVacancies({ q = '', kind, near } = {}) {
 // A mall is a place (here: each estate) plus a radius. Everything inside the radius belongs to it.
 // The backend should store malls and their members instead of working them out on every request.
 const mallId = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const mallOf = (estate) => ({ id: mallId(estate), name: `${estate} Mall`, estate, centre: PLACES[estate], radiusKm: MALL_RADIUS_KM })
+const mallOf = (estate) => ({ id: mallId(estate), name: `${estate} Market`, estate, centre: PLACES[estate], radiusKm: MALL_RADIUS_KM })
 const inMall = (m, position) => !!position && km(m.centre, position) <= m.radiusKm
 const mallSellers = (m) => getDb().sellers.filter((s) => inMall(m, s.position))
 function mallSummary(m, near) {
@@ -274,7 +274,7 @@ export function getMalls({ near, within } = {}) {
 }
 export function getMall(id, near) {
   const estate = ESTATES.find((e) => mallId(e) === id)
-  if (!estate) return fail('This mall was not found')
+  if (!estate) return fail('This market was not found')
   const m = mallOf(estate)
   const sellers = mallSellers(m)
   const ids = new Set(sellers.map((s) => s.id))

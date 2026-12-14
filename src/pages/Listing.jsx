@@ -73,7 +73,7 @@ export default function Listing() {
             <h2 className="mt-2 font-bold">About this {product ? 'item' : 'service'}</h2>
             <p className="text-muted">{item.description}</p>
           </Card>
-          <Card className="bg-gradient-to-br from-[#e8f4f3] to-[#bfe0de]">
+          <Card className="bg-gradient-to-br from-[#eaf2ff] to-[#cfe0ff]">
             <p className="font-bold">{item.seller.name}</p>
             <p className="text-sm text-muted">{item.seller.area}{item.seller.area === location && ' · Your estate'}</p>
             <p className={`text-sm font-semibold ${hours ? (hours.open ? 'text-ok' : 'text-held') : 'text-muted'}`}>{hours ? hours.label : 'By appointment'}</p>

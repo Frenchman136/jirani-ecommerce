@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import Layout from './components/Layout'
 import RequireUser from './components/RequireUser'
 import { Empty, Page } from './components/ui'
@@ -29,6 +29,7 @@ const RideHome = lazy(() => import('./pages/RideHome'))
 const RideBook = lazy(() => import('./pages/RideBook'))
 const Malls = lazy(() => import('./pages/Malls'))
 const Mall = lazy(() => import('./pages/Mall'))
+const Categories = lazy(() => import('./pages/Categories'))
 const Jobs = lazy(() => import('./pages/Jobs'))
 const JobDetail = lazy(() => import('./pages/JobDetail'))
 const PostVacancy = lazy(() => import('./pages/PostVacancy'))
@@ -39,6 +40,9 @@ const RequestDetail = lazy(() => import('./pages/RequestDetail'))
 const OpenJobs = lazy(() => import('./pages/OpenJobs'))
 
 const guard = (el) => <RequireUser>{el}</RequireUser>
+
+// Older links used /malls; keep them working.
+function OldMarketLink() { const { id } = useParams(); return <Navigate to={`/markets/${id}`} replace /> }
 
 export default function App() {
   return (
@@ -52,11 +56,15 @@ export default function App() {
         <Route path="/listing/:id" element={<Listing />} />
         <Route path="/saved" element={<Saved />} />
         <Route path="/earn" element={<Earn />} />
+        <Route path="/vendor" element={<Earn />} />
+        <Route path="/categories" element={<Categories />} />
         <Route path="/ride" element={<RideHome />} />
         <Route path="/ride/:type" element={<RideRequest />} />
         <Route path="/ride/:type/:driverId" element={guard(<RideBook />)} />
-        <Route path="/malls" element={<Malls />} />
-        <Route path="/malls/:id" element={<Mall />} />
+        <Route path="/malls" element={<Navigate to="/markets" replace />} />
+        <Route path="/malls/:id" element={<OldMarketLink />} />
+        <Route path="/markets" element={<Malls />} />
+        <Route path="/markets/:id" element={<Mall />} />
         <Route path="/jobs" element={<Jobs />} />
         <Route path="/jobs/:id" element={<JobDetail />} />
         <Route path="/post-vacancy" element={guard(<PostVacancy />)} />

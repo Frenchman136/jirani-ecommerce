@@ -1,6 +1,6 @@
 import { badgesOf } from '../config'
 
-const COLOURS = ['', '#7d8f84', '#2f8a5b', '#0e7c7b', '#c9962b']
+const COLOURS = ['', '#8a98b5', '#2f8a5b', '#1554c8', '#09265d']
 export const levelOf = (seller) => badgesOf(seller).reduce((n, b, i) => (b.earned ? i + 1 : n), 0)
 
 // A scalloped seal with a check. Its colour shows how much has been checked (1 to 4), and the full wording is in the label.
@@ -29,7 +29,7 @@ export function LevelDots({ seller }) {
   const level = levelOf(seller)
   return (
     <span aria-hidden="true" className="inline-flex items-center gap-1">
-      {[1, 2, 3, 4].map((n) => <span key={n} className="size-2 rounded-full" style={{ background: n <= level ? COLOURS[level] : '#e0d8c8' }} />)}
+      {[1, 2, 3, 4].map((n) => <span key={n} className="size-2 rounded-full" style={{ background: n <= level ? COLOURS[level] : '#d5e0f3' }} />)}
     </span>
   )
 }

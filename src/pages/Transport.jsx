@@ -43,7 +43,7 @@ function Job({ job, reload, goTo }) {
         <div><p className="text-xl font-bold">{money(job.fee)}</p><p className="text-sm text-muted">{ride ? job.lines[0].name : `${items} ${items === 1 ? 'item' : 'items'} · order value ${money(job.total)}`}</p></div>
         <Status value={job.status} />
       </div>
-      {ride && job.driverId && job.status === 'paid' && <p className="text-sm font-semibold text-accent">The passenger chose you. Please answer soon.</p>}
+      {ride && job.driverId && job.status === 'paid' && <p className="text-sm font-semibold text-[#b34f00]">The passenger chose you. Please answer soon.</p>}
       <Route job={job} />
       {(ride ? RIDE_NEXT : NEXT)[job.status] && <p className="rounded-2xl bg-brand/10 p-3 text-sm"><span className="font-semibold text-brand">{(ride ? RIDE_NEXT : NEXT)[job.status][0]}. </span>{(ride ? RIDE_NEXT : NEXT)[job.status][1]}</p>}
       {ride ? (

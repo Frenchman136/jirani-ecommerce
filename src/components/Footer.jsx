@@ -3,7 +3,7 @@ import { APP_NAME } from '../config'
 
 const columns = [
   ['Shop', [['/browse?type=product', 'Products'], ['/browse?type=service', 'Services'], ['/cart', 'Cart']]],
-  ['Earn', [['/join?role=seller', 'Sell products'], ['/join?role=provider', 'Offer services'], ['/join?role=transporter', 'Deliver']]],
+  ['Earn', [['/vendor', 'Sell products'], ['/join?role=provider', 'Offer services'], ['/join?role=transporter', 'Deliver']]],
   ['Account', [['/orders', 'My orders'], ['/wallet', 'Wallet'], ['/account', 'Profile']]],
   ['Support', [['/help', 'Help and contact'], ['/terms', 'Terms of use'], ['/privacy', 'Privacy notice']]],
 ]

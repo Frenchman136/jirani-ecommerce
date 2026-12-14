@@ -1,4 +1,4 @@
-import VerifiedBadge, { LevelDots, levelOf } from '../components/VerifiedBadge'
+import VerifiedBadge from '../components/VerifiedBadge'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { getBusiness, getListings, getReviews } from '../api'
@@ -10,13 +10,6 @@ import MapView from '../components/MapView'
 import { Button, Card, ErrorNote, Grid, Loading } from '../components/ui'
 import { BADGES, badgesOf } from '../config'
 import { DAYS, clock, openStatus } from '../hours'
-
-const Stat = ({ value, label }) => (
-  <div className="flex-1 basis-28 rounded-2xl bg-field p-3 text-center">
-    <p className="text-lg font-bold">{value}</p>
-    <p className="text-xs text-muted">{label}</p>
-  </div>
-)
 
 export default function Business() {
   const { id } = useParams()
@@ -36,6 +29,7 @@ export default function Business() {
   const kinds = ['product', 'service'].filter((t) => all.some((l) => l.type === t))
   const shown = all.filter((l) => !kind || l.type === kind)
   const since = b.since && new Date(`${b.since}-01`).toLocaleDateString('en-KE', { month: 'short', year: 'numeric' })
+  const today = new Date().getDay()
 
   const share = async () => {
     const url = window.location.href
@@ -48,7 +42,7 @@ export default function Business() {
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
       <Card className="overflow-hidden !p-0">
-        <div className="flex h-28 items-center justify-end bg-gradient-to-r from-[#e8f4f3] to-[#bfe0de] px-8 md:h-40"><img src={art(shop ? 'shop' : 'toolbox')} alt="" className="h-20 object-contain drop-shadow-xl md:h-28" /></div>
+        <div className="flex h-28 items-center justify-end px-8 md:h-40"><img src={art(shop ? 'shop' : 'toolbox')} alt="" className="h-20 object-contain drop-shadow-xl md:h-28" /></div>
         <div className="flex flex-col gap-3 p-5 pt-0">
           <div className="-mt-10 flex items-end justify-between gap-3">
             {b.logo
@@ -60,19 +54,19 @@ export default function Business() {
             <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">{b.name}<VerifiedBadge seller={b} size={26} /></h1>
             <p className="text-sm text-muted">{b.rating ? <><Stars value={b.rating.average} /> {b.rating.average} from {b.rating.count} review{b.rating.count > 1 && 's'}</> : 'No reviews yet'}{b.area && ` · ${b.area}`}</p>
           </div>
-          <div aria-label="Verification" role="group" className="flex items-center gap-2 text-sm font-semibold"><LevelDots seller={b} /><span>Verification level {levelOf(b)} of 4</span><span className="font-normal text-muted">· {badges.filter((x) => x.earned).map((x) => x.label).join(', ')}</span></div>
+          {status && <p className={`font-semibold ${status.open ? 'text-ok' : 'text-held'}`}>{status.label}</p>}
           {b.bio && <p>{b.bio}</p>}
-          <div className="flex flex-wrap gap-2">
-            <Stat value={b.completed} label="orders completed" />
-            <Stat value={all.length} label="listings" />
-            {since && <Stat value={since} label="on the platform since" />}
-            <Stat value={status ? (status.open ? 'Open' : 'Closed') : 'By appointment'} label={status ? status.label.replace(/^(Open now|Closed|Closing soon), ?/, '') || 'now' : 'send a request'} />
-          </div>
+          {badges.filter((x) => x.earned).length > 0 && (
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {badges.filter((x) => x.earned).map((x) => <li key={x.key} className="flex items-center gap-1"><span className="text-ok" aria-hidden="true">✓</span>{x.label}</li>)}
+            </ul>
+          )}
+          <p className="text-sm text-muted">{b.completed} orders completed · {all.length} listings{since && ` · On Jirani since ${since}`}</p>
         </div>
       </Card>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="bg-gradient-to-br from-[#e8f4f3] to-[#bfe0de]">
+        <Card>
           <h2 className="text-xl font-bold">What was checked</h2>
           <ul className="mt-3 flex flex-col gap-3">
             {badges.map((x) => (
@@ -83,13 +77,13 @@ export default function Business() {
             ))}
           </ul>
         </Card>
-        <Card className="flex flex-col gap-2 bg-gradient-to-br from-[#efeee6] to-[#d8d6c4]">
+        <Card className="flex flex-col gap-2">
           <h2 className="text-xl font-bold">Opening hours</h2>
           {status ? (
             <>
               <p className={`font-semibold ${status.open ? 'text-ok' : 'text-held'}`}>{status.label}</p>
               <ul className="text-sm">
-                {[1, 2, 3, 4, 5, 6, 0].map((d) => <li key={d} className="flex justify-between border-b border-line py-1"><span>{DAYS[d]}</span><span className="text-muted">{b.hours[d] ? `${clock(b.hours[d][0])} to ${clock(b.hours[d][1])}` : 'Closed'}</span></li>)}
+                {[1, 2, 3, 4, 5, 6, 0].map((d) => <li key={d} aria-current={d === today ? 'date' : undefined} className="flex justify-between border-b border-line py-1"><span className={d === today ? 'font-bold' : ''}>{DAYS[d]}{d === today && ' (today)'}</span><span className="text-muted">{b.hours[d] ? `${clock(b.hours[d][0])} to ${clock(b.hours[d][1])}` : 'Closed'}</span></li>)}
               </ul>
             </>
           ) : <p className="text-sm text-muted">By appointment. Request a booking and the provider replies with a time.</p>}

@@ -1,4 +1,5 @@
 const paths = {
+  Categories: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   Groceries: 'M5 19c0-9 6-14 15-14 0 9-5 15-14 14zM5 19l8-8',
   Fashion: 'M8 4L3 8l3 3 1-1v10h10V10l1 1 3-3-5-4-4 2-4-2z',
   Phones: 'M7 3h10v18H7zM11 18h2',

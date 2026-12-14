@@ -13,12 +13,12 @@ export const CATEGORY_ART = {
 }
 
 // A rounded tinted square with art, and the name underneath (the Jumia way of browsing).
-export default function CategoryTile({ to, name, art: artName, sub, index = 0 }) {
+export default function CategoryTile({ to, name, art: artName, sub, index = 0, round }) {
   const pic = artName || CATEGORY_ART[name]
   const photo = pic?.startsWith('ph-') // a full photo fills the tile; a cut-out sits inside it
   return (
     <Link to={to} className="group flex flex-col items-center gap-2 text-center">
-      <span className={`flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-field transition group-hover:-translate-y-1 group-hover:shadow-lg`}>
+      <span className={`flex aspect-square w-full items-center justify-center overflow-hidden bg-field transition group-hover:-translate-y-1 group-hover:shadow-lg ${round ? 'mx-auto max-w-32 rounded-full lg:max-w-none lg:rounded-2xl' : 'rounded-2xl'}`}>
         {photo
           ? <img src={art(pic)} alt="" loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />
           : <img src={art(pic)} alt="" loading="lazy" className="tilt size-4/5 object-contain drop-shadow-lg" />}

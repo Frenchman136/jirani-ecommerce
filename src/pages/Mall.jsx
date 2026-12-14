@@ -88,19 +88,19 @@ export default function Mall() {
   const [posting, setPosting] = useState(false)
   const { data: m, loading, error, reload } = useData(() => getMall(id, location), [id, location])
   if (loading) return <Loading />
-  if (error || !m) return <Page title="Mall not found"><Empty text="That mall does not exist." to="/malls" action="See all malls" /></Page>
+  if (error || !m) return <Page title="Market not found"><Empty text="That market does not exist." to="/markets" action="See all markets" /></Page>
   const products = m.listings.filter((l) => l.type === 'product')
   const services = m.listings.filter((l) => l.type === 'service')
   const tabs = [['overview', 'Overview'], ['shops', `Businesses (${m.stores})`], ['products', `Products (${m.products})`], ['services', `Services (${m.services})`], ['jobs', `Jobs (${m.jobs})`], ['events', `Events (${m.eventList.length})`]]
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
-      <Link to="/malls" className="text-sm font-semibold text-brand">‹ All malls</Link>
-      <PageHero eyebrow="Virtual mall" title={m.name} text={`Everything within ${m.radiusKm} km of ${m.estate}${m.km != null ? (m.km === 0 ? ' · you are here' : ` · ${m.km} km from you`) : ''}`} image="mall" tint="sage">
+      <Link to="/markets" className="text-sm font-semibold text-brand">‹ All markets</Link>
+      <PageHero eyebrow="Market" title={m.name} text={`Everything within ${m.radiusKm} km of ${m.estate}${m.km != null ? (m.km === 0 ? ' · you are here' : ` · ${m.km} km from you`) : ''}`} image="mall" tint="sage">
         <div className="flex flex-wrap gap-2 text-sm font-semibold">
           {[`${m.stores} businesses`, `${m.openNow} open now`, `${m.products + m.services} listings`, m.rating ? `★ ${m.rating.average} (${m.rating.count})` : 'No reviews yet'].map((t) => <span key={t} className="rounded-full bg-white/80 px-3 py-1.5">{t}</span>)}
         </div>
       </PageHero>
-      <div role="tablist" aria-label="Inside this mall" className="flex gap-2 no-bar overflow-x-auto pb-1">
+      <div role="tablist" aria-label="Inside this market" className="flex gap-2 no-bar overflow-x-auto pb-1">
         {tabs.map(([key, label]) => <button key={key} role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold ring-1 transition ${tab === key ? 'bg-brand text-white ring-brand' : 'bg-white ring-line hover:bg-field'}`}>{label}</button>)}
       </div>
       {tab === 'overview' && (
@@ -108,22 +108,22 @@ export default function Mall() {
           <Panel title="Businesses here" tint="sand" action={<button onClick={() => setTab('shops')} className="text-sm font-semibold text-brand">See all</button>}>
             <div aria-label="Businesses" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{m.shops.slice(0, 6).map((s, i) => <Shop key={s.id} shop={s} index={i} />)}</div>
           </Panel>
-          <Row title="Products in this mall" items={products.slice(0, 12)} />
-          <Row title="Services in this mall" items={services.slice(0, 12)} />
+          <Row title="Products in this market" items={products.slice(0, 12)} />
+          <Row title="Services in this market" items={services.slice(0, 12)} />
           <MapView height="h-72" position={m.centre} radiusKm={m.radiusKm} />
         </>
       )}
       {tab === 'shops' && <section aria-label="Businesses" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{m.shops.map((s, i) => <Shop key={s.id} shop={s} index={i} />)}</section>}
-      {tab === 'products' && (products.length ? <Grid items={products} /> : <Empty text="No products in this mall yet." />)}
-      {tab === 'services' && (services.length ? <Grid items={services} /> : <Empty text="No services in this mall yet." />)}
+      {tab === 'products' && (products.length ? <Grid items={products} /> : <Empty text="No products in this market yet." />)}
+      {tab === 'services' && (services.length ? <Grid items={services} /> : <Empty text="No services in this market yet." />)}
       {tab === 'events' && (
         <div className="flex flex-col gap-3">
-          {user ? <div><Button variant={posting ? 'secondary' : 'primary'} aria-expanded={posting} onClick={() => setPosting(!posting)}>{posting ? 'Close' : 'Post an event'}</Button></div> : <p className="text-sm text-muted"><Link to="/sign-in" state={{ from: `/malls/${m.id}` }} className="font-semibold text-brand underline">Sign in</Link> to post an event or say you are going.</p>}
+          {user ? <div><Button variant={posting ? 'secondary' : 'primary'} aria-expanded={posting} onClick={() => setPosting(!posting)}>{posting ? 'Close' : 'Post an event'}</Button></div> : <p className="text-sm text-muted"><Link to="/sign-in" state={{ from: `/markets/${m.id}` }} className="font-semibold text-brand underline">Sign in</Link> to post an event or say you are going.</p>}
           {posting && <EventForm mall={m} onDone={() => { setPosting(false); reload() }} />}
-          {m.eventList.length ? m.eventList.map((e) => <EventCard key={e.id} e={e} onChange={reload} />) : <Empty text="No events coming up in this mall." />}
+          {m.eventList.length ? m.eventList.map((e) => <EventCard key={e.id} e={e} onChange={reload} />) : <Empty text="No events coming up in this market." />}
         </div>
       )}
-      {tab === 'jobs' && (m.jobList.length ? <div className="flex flex-col gap-3">{m.jobList.map((j) => <JobCard key={j.id} job={j} />)}</div> : <Empty text="No jobs in this mall right now." to="/jobs" action="See all jobs" />)}
+      {tab === 'jobs' && (m.jobList.length ? <div className="flex flex-col gap-3">{m.jobList.map((j) => <JobCard key={j.id} job={j} />)}</div> : <Empty text="No jobs in this market right now." to="/jobs" action="See all jobs" />)}
     </div>
   )
 }

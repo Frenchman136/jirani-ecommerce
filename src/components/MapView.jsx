@@ -19,10 +19,10 @@ export default function MapView({ position, centre, area, radiusKm, onPick, mark
     const map = L.map(box.current, { scrollWheelZoom: false }).setView(point, radiusKm ? 12 : 15)
     L.tileLayer(MAP_TILES, { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map)
     if (position) {
-      if (radiusKm) { const c = L.circle(position, { radius: radiusKm * 1000, color: '#0e7c7b', weight: 2, fillOpacity: 0.06, dashArray: '6' }).addTo(map); map.fitBounds(c.getBounds(), { padding: [10, 10] }) }
-      else L.circleMarker(position, { radius: 10, color: '#fff', weight: 3, fillColor: '#0e7c7b', fillOpacity: 1 }).addTo(map)
+      if (radiusKm) { const c = L.circle(position, { radius: radiusKm * 1000, color: '#1554c8', weight: 2, fillOpacity: 0.06, dashArray: '6' }).addTo(map); map.fitBounds(c.getBounds(), { padding: [10, 10] }) }
+      else L.circleMarker(position, { radius: 10, color: '#fff', weight: 3, fillColor: '#1554c8', fillOpacity: 1 }).addTo(map)
     }
-    markers?.forEach((m) => L.circleMarker(m.position, { radius: 11, color: '#fff', weight: 3, fillColor: '#d6453a', fillOpacity: 1 }).addTo(map).bindTooltip(m.label, { permanent: true, direction: 'top', offset: [0, -8] }).on('click', () => onMarker?.(m)))
+    markers?.forEach((m) => L.circleMarker(m.position, { radius: 11, color: '#fff', weight: 3, fillColor: '#ff7900', fillOpacity: 1 }).addTo(map).bindTooltip(m.label, { permanent: true, direction: 'top', offset: [0, -8] }).on('click', () => onMarker?.(m)))
     if (onPick) map.on('click', (e) => onPick([e.latlng.lat, e.latlng.lng]))
     return () => map.remove()
   }, [key, radiusKm, Boolean(position), markers?.map((m) => m.label).join('|')]) // eslint-disable-line react-hooks/exhaustive-deps

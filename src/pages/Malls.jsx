@@ -14,7 +14,7 @@ const CARD_TINTS = ['sage', 'apricot', 'clay', 'sand', 'mint']
 export function MallCard({ mall, index = 0 }) {
   const tint = TINTS[CARD_TINTS[index % CARD_TINTS.length]]
   return (
-    <Link to={`/malls/${mall.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-lg">
+    <Link to={`/markets/${mall.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-lg">
       <div className={`relative flex h-36 items-center justify-between bg-gradient-to-br ${tint} px-5`}>
         <div className="flex gap-1">
           {mall.preview.map((a, i) => <img key={a} src={art(a)} alt="" className={`size-12 object-contain drop-shadow-lg ${i % 2 ? 'translate-y-3' : ''}`} />)}
@@ -47,7 +47,7 @@ export default function Malls() {
   const applyCustom = (e) => { e.preventDefault(); const n = Number(custom); if (n >= 1 && n <= 100) { set({ within: String(Math.round(n)) }); setCustom('') } }
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
-      <PageHero eyebrow="Virtual malls" title="Your neighbourhood, like a mall" text={`Every shop, provider and job within a few kilometres of ${location}, gathered in one place.`} image="mall" tint="sage">
+      <PageHero eyebrow="Markets" title="Everything near you, in one market" text={`Every shop, provider and job within a few kilometres of ${location}, gathered in one place.`} image="mall" tint="sage">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Distance">
           {MALL_DISTANCES.map((d) => <button key={d} type="button" aria-pressed={within === d} className={chip(within === d)} onClick={() => set({ within: String(d) })}>Within {d} km</button>)}
           <form onSubmit={applyCustom} className="flex items-center gap-1.5">
@@ -58,16 +58,16 @@ export default function Malls() {
         </div>
       </PageHero>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-muted" role="status">{data ? `${data.length} ${data.length === 1 ? 'mall' : 'malls'} within ${within} km` : ''}</p>
+        <p className="text-sm text-muted" role="status">{data ? `${data.length} ${data.length === 1 ? 'market' : 'markets'} within ${within} km` : ''}</p>
         <div className="flex gap-1 rounded-full bg-white p-1 ring-1 ring-line" role="group" aria-label="View">
           {['list', 'map'].map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => set({ view: v })} className={`min-h-8 rounded-full px-4 text-sm font-semibold capitalize ${view === v ? 'bg-brand text-white' : 'text-muted'}`}>{v}</button>)}
         </div>
       </div>
       {loading && <Loading />}
-      {data && !data.length && <Empty text={`No malls within ${within} km of ${location} yet. Try a longer distance.`} to="/malls?within=20" action="Search 20 km" />}
+      {data && !data.length && <Empty text={`No markets within ${within} km of ${location} yet. Try a longer distance.`} to="/markets?within=20" action="Search 20 km" />}
       {data?.length > 0 && view === 'list' && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.map((m, i) => <MallCard key={m.id} mall={m} index={i} />)}</div>}
       {data?.length > 0 && view === 'map' && (
-        <MapView height="h-[28rem]" position={PLACES[location]} radiusKm={within} markers={data.map((m) => ({ position: m.centre, label: m.name, id: m.id }))} onMarker={(m) => navigate(`/malls/${m.id}`)} />
+        <MapView height="h-[28rem]" position={PLACES[location]} radiusKm={within} markers={data.map((m) => ({ position: m.centre, label: m.name, id: m.id }))} onMarker={(m) => navigate(`/markets/${m.id}`)} />
       )}
     </div>
   )

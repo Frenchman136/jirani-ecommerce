@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 const MESSAGES = [
   { text: 'Your money is held safely until you are happy' },
   { text: 'Every seller, provider and rider is checked. Look for the badge' },
-  { text: 'New: virtual malls. Everything within a few kilometres, in one place', to: '/malls', action: 'Explore' },
+  { text: 'New: markets. Everything within a few kilometres, in one place', to: '/markets', action: 'Explore' },
 ]
 
 export default function PromoStrip() {

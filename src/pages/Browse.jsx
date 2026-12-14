@@ -5,6 +5,7 @@ import { useData } from '../components/useData'
 import { useApp } from '../context/AppContext'
 import { Button, Empty, ErrorNote, Grid, List, Loading } from '../components/ui'
 import FilterChips from '../components/FilterChips'
+import FilterSheet from '../components/FilterSheet'
 const FILTER_KEYS = ['min', 'max', 'rating', 'within', 'open']
 import { GROUPS, PAGE_SIZE, groupOf } from '../config'
 
@@ -66,7 +67,7 @@ export default function Browse() {
               <p className="hidden px-4 pt-1 font-display text-lg font-bold lg:block">{active.short}</p>
               <button aria-pressed={!category && !attrs[sk]} onClick={() => set({ category: null, [`a_${sk}`]: null })} className={pill(!category && !attrs[sk])}>All {active.short.toLowerCase()}</button>
               {(tree.data?.find((g) => g.id === active.id)?.categories || []).map((c) => (
-                <div key={c.name} className="flex gap-2 lg:flex-col lg:gap-1">
+                <div key={c.name} className="flex shrink-0 gap-2 lg:flex-col lg:gap-1">
                   <button aria-pressed={category === c.name && !attrs[sk]} onClick={() => set({ group: active.id, category: category === c.name && !attrs[sk] ? null : c.name })} className={pill(category === c.name && !attrs[sk])}>{c.name}</button>
                   {category === c.name && c.subs.map((x) => (
                     <button key={x.name} aria-pressed={attrs[sk] === x.name} onClick={() => set({ [`a_${sk}`]: attrs[sk] === x.name ? null : x.name })} className={`${pill(attrs[sk] === x.name)} lg:ml-4`}>{x.name}</button>
@@ -83,7 +84,10 @@ export default function Browse() {
 
         <div className="flex min-w-0 flex-col gap-3">
           <div className="no-bar sticky top-[var(--hdr,0px)] z-20 -mx-3 flex items-center gap-2 overflow-x-auto bg-page px-3 py-2 md:-mx-4 md:px-4" role="presentation">
-            <FilterChips params={params} set={set} showType={!!q || (!group && !category)} type={type} groupFilters={active?.filters || []} count={count} />
+            <FilterSheet params={params} set={set} groupFilters={active?.filters || []} count={count} />
+            <div className="hidden lg:block">
+              <FilterChips params={params} set={set} showType={!!q || (!group && !category)} type={type} groupFilters={active?.filters || []} count={count} />
+            </div>
           </div>
           <div aria-busy={stale} className={`min-w-0 transition-opacity ${stale ? 'opacity-50' : ''}`}>
             {loading && <Loading variant="grid" />}

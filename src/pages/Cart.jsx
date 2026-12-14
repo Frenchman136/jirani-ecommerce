@@ -75,7 +75,7 @@ export default function Cart() {
         </Card>
 
         <aside aria-label="Order summary" className="lg:sticky lg:top-36">
-          <Card className="flex flex-col gap-3 bg-gradient-to-br from-[#e3f0ef] to-[#bfe0de]">
+          <Card className="flex flex-col gap-3 bg-gradient-to-br from-[#e4eeff] to-[#cfe0ff]">
             <h2 className="text-lg font-bold">Order summary</h2>
             <div className="flex justify-between"><span>Items ({count})</span><span>{money(subtotal)}</span></div>
             <div className="flex justify-between"><span>Delivery by verified rider</span><span>{money(DELIVERY_FEE)}</span></div>
