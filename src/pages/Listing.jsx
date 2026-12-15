@@ -35,7 +35,7 @@ export default function Listing() {
 
   const product = item.type === 'product'
   const hours = openStatus(item.seller.hours)
-  const price = <p className="text-3xl font-bold">{!product && <span className="text-base font-normal text-muted">From </span>}{money(item.price)}{item.wasPrice && <> <s className="text-lg font-normal text-muted">{money(item.wasPrice)}</s> <span className="rounded-full bg-accent px-2.5 py-0.5 align-middle text-sm font-semibold text-white">-{item.off}%</span></>}</p>
+  const price = <p className="text-2xl font-bold md:text-3xl">{!product && <span className="text-base font-normal text-muted">From </span>}{money(item.price)}{item.wasPrice && <> <s className="text-lg font-normal text-muted">{money(item.wasPrice)}</s> <span className="rounded-full bg-[#e6f4ea] px-2.5 py-0.5 align-middle text-sm font-semibold text-[#17673a]">-{item.off}%</span></>}</p>
 
   const book = async (e) => {
     e.preventDefault()
@@ -51,10 +51,10 @@ export default function Listing() {
       <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)]">
         <div className="-mx-3 -mt-4 min-w-0 bg-white p-0 md:mx-0 md:mt-0 md:rounded-3xl md:p-3"><Gallery key={item.id} item={item} /></div>
 
-        <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4 max-md:contents">
           <Card className="flex flex-col gap-2">
             <div className="flex items-start justify-between gap-3">
-              <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{item.name}</h1>
+              <h1 className="text-xl font-bold tracking-tight md:text-3xl">{item.name}</h1>
               <SaveButton item={item} />
             </div>
             <div className="flex items-center gap-1.5"><Link to={`/business/${item.sellerId}`} className="text-sm font-semibold text-ink">{item.seller.name}</Link><VerifiedBadge seller={item.seller} size={18} /></div>
@@ -73,7 +73,7 @@ export default function Listing() {
             <h2 className="mt-2 font-bold">About this {product ? 'item' : 'service'}</h2>
             <p className="text-muted">{item.description}</p>
           </Card>
-          <Card className="md:bg-gradient-to-br md:from-[#f3f3f5] md:to-[#dcdee3]">
+          <Card className="max-md:order-last md:bg-gradient-to-br md:from-[#f3f3f5] md:to-[#dcdee3]">
             <p className="font-bold">{item.seller.name}</p>
             <p className="text-sm text-muted">{item.seller.area}{item.seller.area === location && ' · Your estate'}</p>
             <p className={`text-sm font-semibold ${hours ? (hours.open ? 'text-ok' : 'text-held') : 'text-muted'}`}>{hours ? hours.label : 'By appointment'}</p>

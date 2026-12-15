@@ -94,9 +94,12 @@ function Businesses() {
       <h2 className="mb-3 text-xl font-bold tracking-tight">Local businesses</h2>
       <div className="no-bar flex snap-x gap-3 overflow-x-auto pb-2">
         {data.map((b) => (
-          <Link key={b.id} to={`/business/${b.id}`} className="flex w-32 shrink-0 snap-start flex-col items-center rounded-2xl bg-field p-3 text-center transition hover:-translate-y-0.5 hover:shadow-md md:w-56 md:flex-row md:items-center md:gap-3 md:text-left">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-lg font-bold text-white">{b.name[0]}</span>
-            <span className="min-w-0"><span className="flex items-center gap-1 font-semibold"><span className="truncate">{b.name}</span><VerifiedBadge seller={b} size={15} /></span><span className="block truncate text-xs text-muted">{b.area}</span></span>
+          <Link key={b.id} to={`/business/${b.id}`} className="flex w-28 shrink-0 snap-start flex-col items-center rounded-2xl bg-field p-3 text-center transition hover:-translate-y-0.5 hover:shadow-md md:w-56 md:flex-row md:items-center md:gap-3 md:text-left">
+            <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-lg font-bold text-white">
+              {b.name[0]}
+              <span className="absolute -right-1 -bottom-1 md:hidden"><VerifiedBadge seller={b} size={15} /></span>
+            </span>
+            <span className="min-w-0"><span className="flex items-start justify-center gap-1 font-semibold md:justify-start"><span className="line-clamp-2 md:truncate">{b.name}</span><span className="hidden md:inline-flex"><VerifiedBadge seller={b} size={15} /></span></span><span className="block text-xs text-muted md:truncate">{b.area}</span></span>
           </Link>
         ))}
       </div>

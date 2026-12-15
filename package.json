@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node init && vite",
+    "build": "node init && vite build",
     "preview": "vite preview",
-    "build:single": "vite build --mode single"
+    "build:single": "node init && vite build --mode single"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
