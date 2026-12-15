@@ -87,20 +87,20 @@ function OffersSlider() {
       <h2 className="sr-only">Offers</h2>
       <ul ref={track} onScroll={onScroll} className="no-bar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth">
         {offers.map(([title, action, to, icon, tint]) => (
-          <li key={title} className={`relative flex min-h-36 w-[86%] shrink-0 snap-start items-center justify-between gap-3 rounded-3xl bg-gradient-to-r ${tint} p-5 sm:w-[48.5%]`}>
+          <li key={title} className={`relative flex min-h-32 w-[86%] shrink-0 snap-start items-center justify-between gap-3 rounded-2xl bg-gradient-to-r ${tint} p-4 sm:w-[48.5%] md:min-h-36 md:rounded-3xl md:p-5`}>
             <div className="flex min-w-0 flex-col items-start gap-3">
               <p className="text-xs font-bold tracking-widest text-ink uppercase">Offer</p>
-              <p className="font-display text-xl leading-tight font-bold md:text-2xl">{title}</p>
+              <p className="font-display text-lg leading-tight font-bold md:text-2xl">{title}</p>
               <Link to={to} className="flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-3.5 text-sm font-semibold text-ink ring-1 ring-black/5 transition hover:bg-brand hover:text-white">{action}<span aria-hidden="true" className="ml-1">›</span></Link>
             </div>
-            <img src={art(icon)} alt="" className="h-20 w-auto max-w-[36%] shrink-0 object-contain drop-shadow-lg md:h-24" />
+            <img src={art(icon)} alt="" className="h-16 w-auto max-w-[36%] shrink-0 object-contain drop-shadow-lg md:h-24" />
           </li>
         ))}
       </ul>
-      <div className="mt-1 flex justify-center">
+      <div className="-mt-6 flex justify-center md:mt-1">
         {offers.map(([label], i) => (
           <button key={label} type="button" aria-label={`Show offer ${i + 1}`} aria-pressed={i === index} onClick={() => go(i)} className="flex size-8 items-center justify-center">
-            <span className={`h-2 rounded-full transition-all ${i === index ? 'w-5 bg-ink' : 'w-2 bg-ink/25'}`} />
+            <span className={`h-1.5 rounded-full transition-all ${i === index ? 'w-4 bg-ink' : 'w-1.5 bg-ink/30'}`} />
           </button>
         ))}
       </div>
