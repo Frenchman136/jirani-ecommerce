@@ -5,18 +5,19 @@ import Footer from './Footer'
 import SearchBox from './SearchBox'
 import { AccountMenu, GroupNav } from './NavMenus'
 import LocationMenu from './LocationMenu'
-import Bell from './Bell'
+import Bell, { useUnread } from './Bell'
 import { MODES } from './RoleSwitcher'
 import PromoStrip from './PromoStrip'
 import { Loading } from './ui'
 import { useApp } from '../context/AppContext'
 import { APP_NAME } from '../config'
 
-const tabs = [['/', 'Home'], ['/categories', 'Categories'], ['/orders', 'Orders'], ['/saved', 'Wishlist'], ['/account', 'Account']]
+const tabs = [['/', 'Home'], ['/categories', 'Categories'], ['/cart', 'Cart'], ['/saved', 'Wishlist'], ['/account', 'Account']]
 
 export default function Layout() {
   const { cart, toast, mode, user } = useApp()
   const { pathname } = useLocation()
+  const unread = useUnread()
   // Pages that pin their own filters need to know how tall the pinned header is.
   const bar = useRef(null)
   useEffect(() => {
@@ -45,7 +46,7 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen pb-20 lg:pb-0 print:pb-0">
-      <PromoStrip />
+      <div className="hidden md:block"><PromoStrip /></div>
       <div className="print:hidden hidden border-b border-line bg-field/60 text-xs lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
           <Link to="/vendor" className="flex items-center gap-1.5 font-semibold text-ink hover:underline">
@@ -59,13 +60,13 @@ export default function Layout() {
       </div>
       <header ref={bar} className="print:hidden sticky top-0 z-30 border-b border-line bg-white lg:bg-white/90 lg:backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 lg:gap-x-5">
-          <Link to="/" className="font-display text-3xl font-bold tracking-tight text-brand">{APP_NAME}</Link>
+          <Link to="/" className="font-display text-xl font-bold tracking-tight text-brand lg:text-3xl">{APP_NAME}</Link>
           <LocationMenu />
           <SearchBox className="order-last w-full min-w-0 lg:order-none lg:w-auto lg:flex-1" />
           <div className="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-3">
             <AccountMenu />
             <Bell />
-            <Link to="/cart" aria-label={`Cart (${count})`} className="relative flex min-h-11 items-center gap-2 px-1 text-sm font-semibold">
+            <Link to="/cart" aria-label={`Cart (${count})`} className="relative hidden min-h-11 items-center gap-2 px-1 text-sm font-semibold lg:flex">
               <span key={count} className={`relative ${count > 0 ? 'bump' : ''}`}><Icon name="Cart" size={26} />
                 {count > 0 && <span key={count} aria-hidden="true" className="pop absolute -top-1.5 -right-2 flex min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-[#16181d]">{count}</span>}
               </span>
@@ -93,7 +94,12 @@ export default function Layout() {
       <nav className="print:hidden fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-white lg:hidden">
         {tabs.map(([to, label]) => (
           <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2.5 text-xs ${isActive ? 'font-semibold text-brand' : 'text-muted'}`}>
-            <Icon name={label === 'Wishlist' ? 'Heart' : label} size={22} />{label}
+            <span className="relative">
+              <Icon name={label === 'Wishlist' ? 'Heart' : label === 'Cart' ? 'Cart' : label} size={22} />
+              {label === 'Cart' && count > 0 && <span aria-hidden="true" className="absolute -top-2 -right-3 flex min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-ink">{count}</span>}
+              {label === 'Account' && unread > 0 && <span aria-hidden="true" className="absolute -top-1 -right-1 size-2.5 animate-pulse rounded-full bg-bad ring-2 ring-white" />}
+            </span>
+            {label}
           </NavLink>
         ))}
       </nav>

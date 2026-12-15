@@ -8,11 +8,12 @@ import RoleSwitcher, { MODES } from '../components/RoleSwitcher'
 import Row from '../components/Row'
 import { Button, Card, Status } from '../components/ui'
 import { money } from '../config'
+import { useUnread } from '../components/Bell'
 
-function Tile({ to, icon, title, text }) {
+function Tile({ to, icon, title, text, dot = false }) {
   return (
     <Link to={to} className="flex items-center gap-4 rounded-3xl bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lg">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-field text-ink"><Icon name={icon} /></span>
+      <span className="relative flex size-12 shrink-0 items-center justify-center rounded-2xl bg-field text-ink"><Icon name={icon} />{dot && <span aria-hidden="true" className="absolute -top-1 -right-1 size-2.5 animate-pulse rounded-full bg-bad ring-2 ring-white" />}</span>
       <span className="min-w-0">
         <span className="block font-bold">{title}</span>
         <span className="block text-sm text-muted">{text}</span>
@@ -23,6 +24,7 @@ function Tile({ to, icon, title, text }) {
 
 export default function Account() {
   const { user, mode, refreshUser, setCart, setSaved, setRecent, saved, recent, location } = useApp()
+  const unread = useUnread()
   const navigate = useNavigate()
   const orders = useData(getOrders)
   const wallet = useData(mode === 'customer' ? getCustomerWallet : getWallet, [mode])
@@ -60,6 +62,7 @@ export default function Account() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Tile to="/orders" icon="Orders" title="Your orders" text="Track, confirm or report" />
+        <Tile to="/notifications" icon="Help" title="Notifications" text="Updates on orders and payments" dot={unread > 0} />
         <Tile to="/requests" icon="Repairs" title="Your service requests" text="Compare quotes and book" />
         {mode === 'provider' && <Tile to="/open-jobs" icon="Repairs" title="Open requests" text="Send quotes to customers" />}
         <Tile to="/my-vacancies" icon="Orders" title="Your vacancies" text="Jobs you posted and who applied" />
