@@ -89,12 +89,13 @@ export function ListingCard({ item }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
       <SaveButton item={item} className="absolute top-2 right-2 z-[1] !size-9" />
+      {item.off > 0 && <span className="absolute top-2 left-2 z-[1] rounded-full bg-ok px-2 py-1 text-xs font-bold text-white">-{item.off}%</span>}
       <Link to={`/listing/${item.id}`}>
         <Picture item={item} className="aspect-[4/3]" />
         <div className="px-3 pt-2.5">
-          <p className="truncate text-base font-semibold">{item.name}</p>
+          <p className="line-clamp-2 text-sm font-semibold md:truncate md:text-base">{item.name}</p>
           <p className="flex items-center gap-1 truncate text-xs text-muted"><span className="truncate">{item.seller.name}</span><VerifiedBadge seller={item.seller} size={14} /><span className="shrink-0">{item.km != null && `· ${item.km} km`}</span></p>
-          <p className="truncate text-xs text-muted">
+          <p className="hidden truncate text-xs text-muted md:block">
             {item.seller.area}
             {item.seller.area === location && <span className="font-semibold text-ok"> · Your estate</span>}
             {hours && <span className={`font-semibold ${hours.open ? 'text-ok' : 'text-held'}`}> · {hours.open ? 'Open' : 'Closed'}</span>}
@@ -103,7 +104,7 @@ export function ListingCard({ item }) {
         </div>
       </Link>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 px-3 pt-1.5 pb-3">
-        <span className="text-lg font-bold">{service && <span className="text-xs font-normal text-muted">From </span>}{money(item.price)}{item.wasPrice && <> <s className="text-xs font-normal text-muted">{money(item.wasPrice)}</s></>}</span>
+        <span className="text-lg font-bold">{service && <span className="text-xs font-normal text-muted">From </span>}{money(item.price)}{item.wasPrice && <span className="block sm:inline sm:ml-2"><s className="text-xs font-normal text-muted">{money(item.wasPrice)}</s></span>}</span>
         {service
           ? <Button to={`/listing/${item.id}`} variant="secondary" size="sm">Book</Button>
           : item.stock === 0 ? <span className="flex min-h-11 items-center text-sm font-semibold text-held">Sold out</span>

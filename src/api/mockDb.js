@@ -124,12 +124,25 @@ function addStock(data) {
   return data
 }
 
+const PROMOS = { l12: 15, l27: 10, l55: 12, l60: 18 }
+
+function addSamplePromos(data) {
+  const until = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
+  data.listings.forEach((l) => {
+    if (PROMOS[l.id]) l.promo = { percent: PROMOS[l.id], until }
+  })
+  return data
+}
+
 export function load() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || seed() } catch { return seed() }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY))
+    return saved ? addSamplePromos(saved) : addSamplePromos(seed())
+  } catch { return addSamplePromos(seed()) }
 }
 let db = load()
 export const getDb = () => db
 export function save() {
   try { localStorage.setItem(KEY, JSON.stringify(db)); return true } catch { return false } // blocked or full
 }
-export function resetDb() { db = seed(); save() }
+export function resetDb() { db = addSamplePromos(seed()); save() }
