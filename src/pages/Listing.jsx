@@ -45,7 +45,7 @@ export default function Listing() {
 
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 pb-28 md:px-4 md:pb-4">
-      <p className="hidden text-sm text-muted md:block"><Link to="/" className="text-brand">Home</Link> / <Link to={`/browse?type=${item.type}&category=${item.category}`} className="text-brand">{item.category}</Link> / {item.name}</p>
+      <p className="hidden text-sm text-muted md:block"><Link to="/" className="text-ink">Home</Link> / <Link to={`/browse?type=${item.type}&category=${item.category}`} className="text-ink">{item.category}</Link> / {item.name}</p>
 
       {/* Phone: one column. Tablet: two. Desktop: photos, details, buy box. */}
       <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)]">
@@ -57,7 +57,7 @@ export default function Listing() {
               <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{item.name}</h1>
               <SaveButton item={item} />
             </div>
-            <div className="flex items-center gap-1.5"><Link to={`/business/${item.sellerId}`} className="text-sm font-semibold text-brand">{item.seller.name}</Link><VerifiedBadge seller={item.seller} size={18} /></div>
+            <div className="flex items-center gap-1.5"><Link to={`/business/${item.sellerId}`} className="text-sm font-semibold text-ink">{item.seller.name}</Link><VerifiedBadge seller={item.seller} size={18} /></div>
             <p className="text-sm text-muted">{item.rating ? <><Stars value={item.rating.average} /> {item.rating.average} ({item.rating.count})</> : 'No ratings yet'}</p>
             <div className={`border-t border-line pt-3 ${product ? 'lg:hidden' : ''}`}>{price}</div>
             {item.options && (
@@ -73,12 +73,12 @@ export default function Listing() {
             <h2 className="mt-2 font-bold">About this {product ? 'item' : 'service'}</h2>
             <p className="text-muted">{item.description}</p>
           </Card>
-          <Card className="md:bg-gradient-to-br md:from-[#eaf2ff] md:to-[#cfe0ff]">
+          <Card className="md:bg-gradient-to-br md:from-[#f3f3f5] md:to-[#dcdee3]">
             <p className="font-bold">{item.seller.name}</p>
             <p className="text-sm text-muted">{item.seller.area}{item.seller.area === location && ' · Your estate'}</p>
             <p className={`text-sm font-semibold ${hours ? (hours.open ? 'text-ok' : 'text-held') : 'text-muted'}`}>{hours ? hours.label : 'By appointment'}</p>
             <p className="text-sm text-muted">Checked: {item.seller.checks.join(', ')}</p>
-            <Link to={`/business/${item.sellerId}`} className="mt-2 inline-block text-sm font-semibold text-brand">View business and location{item.km != null && ` · ${item.km} km away`} ›</Link>
+            <Link to={`/business/${item.sellerId}`} className="mt-2 inline-block text-sm font-semibold text-ink">View business and location{item.km != null && ` · ${item.km} km away`} ›</Link>
           </Card>
         </div>
 
@@ -117,7 +117,7 @@ export default function Listing() {
         <div className="fixed inset-x-0 bottom-[3.6rem] z-20 flex items-center gap-3 border-t border-line bg-white px-4 py-2 md:hidden">
           <div className="min-w-0">
             <p className="text-xl leading-tight font-bold">{money(item.price)}</p>
-            <Link to="/cart" className="text-sm font-semibold text-brand">View cart</Link>
+            <Link to="/cart" className="text-sm font-semibold text-ink">View cart</Link>
           </div>
           <Button className="flex-1" disabled={item.stock === 0 || (item.options && !option)} onClick={() => addToCart(item, option, qty)}>
             {item.options && !option ? `Choose a ${item.options.label.toLowerCase()}` : 'Add to cart'}

@@ -20,7 +20,7 @@ export default function Footer() {
         {columns.map(([title, links]) => (
           <nav key={title} aria-label={title} className="flex flex-col items-start gap-2 text-sm">
             <p className="font-semibold">{title}</p>
-            {links.map(([to, label]) => <Link key={to} to={to} className="flex min-h-8 items-center text-muted hover:text-brand">{label}</Link>)}
+            {links.map(([to, label]) => <Link key={to} to={to} className="flex min-h-8 items-center text-muted hover:text-ink">{label}</Link>)}
           </nav>
         ))}
       </div>

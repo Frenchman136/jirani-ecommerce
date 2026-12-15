@@ -12,7 +12,7 @@ export default function Row({ title, items, to }) {
     <section aria-label={title} className="rounded-3xl bg-white p-4">
       <div className="mb-3 flex items-center gap-3">
         <h2 className="text-xl font-bold tracking-tight">{title}</h2>
-        {to && <Link to={to} className="text-sm font-semibold text-brand">See all</Link>}
+        {to && <Link to={to} className="text-sm font-semibold text-ink">See all</Link>}
         <button type="button" aria-label={`Scroll ${title} back`} onClick={() => move(-1)} className={`ml-auto ${arrow}`}>‹</button>
         <button type="button" aria-label={`Scroll ${title} forward`} onClick={() => move(1)} className={arrow}>›</button>
       </div>

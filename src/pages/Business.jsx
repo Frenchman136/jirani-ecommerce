@@ -96,7 +96,7 @@ export default function Business() {
           {b.position
             ? <MapView position={b.position} radiusKm={shop ? undefined : b.premises === 'home' ? 1 : b.radiusKm} />
             : <p className="text-sm text-muted">No location added.</p>}
-          {shop && b.position && <a className="font-semibold text-brand" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/directions?to=${b.position.join(',')}`}>Get directions ›</a>}
+          {shop && b.position && <a className="font-semibold text-ink" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/directions?to=${b.position.join(',')}`}>Get directions ›</a>}
         </Card>
       </div>
 

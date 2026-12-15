@@ -23,7 +23,7 @@ export default function MyVacancies() {
           {!v.applications.length && <p className="text-sm text-muted">No applications yet.</p>}
           {v.applications.map((a) => (
             <div key={a.id} className="rounded-2xl bg-field p-3 text-sm">
-              <p className="font-semibold">{a.name} · <a className="text-brand" href={`tel:${a.phone}`}>{a.phone}</a></p>
+              <p className="font-semibold">{a.name} · <a className="text-ink" href={`tel:${a.phone}`}>{a.phone}</a></p>
               {a.message && <p>{a.message}</p>}
               <p className="text-muted">{ago(a.at)}</p>
             </div>

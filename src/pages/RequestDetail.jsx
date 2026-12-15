@@ -41,7 +41,7 @@ export default function RequestDetail() {
         <Card key={q.id} className="rise flex flex-col gap-2">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <Link to={`/business/${q.sellerId}`} className="font-semibold text-brand">{q.seller.name}</Link>
+              <Link to={`/business/${q.sellerId}`} className="font-semibold text-ink">{q.seller.name}</Link>
               <p className="text-sm text-muted"><VerifiedBadge seller={q.seller} size={15} /> · {q.seller.rating ? <><Stars value={q.seller.rating.average} /> ({q.seller.rating.count})</> : 'No ratings yet'}</p>
             </div>
             <div className="text-right">

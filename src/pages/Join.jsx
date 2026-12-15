@@ -36,7 +36,7 @@ export default function Join() {
     <Page image="handshake" tint="sand" eyebrow="Join" title="Earn with us" subtitle="Choose a role, add your documents, and wait for approval." narrow>
       <div className="grid gap-2 sm:grid-cols-3">
         {Object.entries(ROLES).map(([key, [label]]) => (
-          <button key={key} aria-pressed={role === key} onClick={() => { setRole(key); setFiles({}) }} className={`min-h-16 rounded-2xl p-3 font-semibold ${role === key ? 'bg-brand text-white' : 'bg-white'}`}>{label}</button>
+          <button key={key} aria-pressed={role === key} onClick={() => { setRole(key); setFiles({}) }} className={`min-h-16 rounded-2xl p-3 font-semibold ${role === key ? 'bg-ink text-white' : 'bg-white'}`}>{label}</button>
         ))}
       </div>
       {role && existing && (

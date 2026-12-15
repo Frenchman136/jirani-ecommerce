@@ -85,7 +85,7 @@ function Promo({ item: l, done }) {
     </div>
   )
   if (!open) return <div><Button size="sm" variant="secondary" onClick={() => setOpen(true)}>Run a promotion</Button></div>
-  const chip = (active, onClick, text) => <button type="button" aria-pressed={active} onClick={onClick} className={`min-h-9 rounded-full px-3 text-sm font-semibold ${active ? 'bg-brand text-white' : 'bg-field'}`}>{text}</button>
+  const chip = (active, onClick, text) => <button type="button" aria-pressed={active} onClick={onClick} className={`min-h-9 rounded-full px-3 text-sm font-semibold ${active ? 'bg-ink text-white' : 'bg-field'}`}>{text}</button>
   return (
     <div className="flex flex-col gap-2 rounded-2xl bg-field p-3">
       <p className="text-sm font-semibold">Discount</p>
@@ -155,7 +155,7 @@ function Incoming({ order: o, reload }) {
         <Button variant="danger" onClick={() => window.confirm('Decline this order? Any payment goes back to the customer.') && act('cancel')}>Decline</Button>
       )}
       <details>
-        <summary className="cursor-pointer text-sm text-brand">Chat ({o.messages.length})</summary>
+        <summary className="cursor-pointer text-sm text-ink">Chat ({o.messages.length})</summary>
         <Chat messages={o.messages} me="seller" onSend={async (t) => { await sendMessage(o.id, 'seller', t); reload() }} />
       </details>
     </Card>

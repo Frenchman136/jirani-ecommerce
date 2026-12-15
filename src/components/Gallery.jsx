@@ -23,7 +23,7 @@ export default function Gallery({ item }) {
       )}
       <dialog ref={dialog} aria-label="Large photo" onClick={() => dialog.current.close()} className="m-auto max-w-[95vw] rounded-3xl bg-white p-2 backdrop:bg-black/80">
         {photo && <img src={photo} alt={item.name} className="max-h-[80vh] rounded-2xl object-contain" />}
-        <button type="button" className="min-h-11 w-full font-semibold text-brand">Close</button>
+        <button type="button" className="min-h-11 w-full font-semibold text-ink">Close</button>
       </dialog>
     </div>
   )

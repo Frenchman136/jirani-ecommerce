@@ -29,7 +29,7 @@ function CustomerWallet() {
   return (
     <Page image="shield3d" tint="sage" eyebrow="Wallet" title="Your wallet">
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-3 rounded-2xl bg-brand p-6 text-white">
+        <div className="flex flex-col gap-3 rounded-2xl bg-ink p-6 text-white">
           <span className="text-sm">Balance</span>
           <span className="text-4xl font-bold">{money(data.balance)}</span>
           <div className="flex flex-wrap gap-2">
@@ -47,7 +47,7 @@ function CustomerWallet() {
         <form onSubmit={add} aria-label="Add money" className="slide-up flex flex-col gap-3 rounded-3xl bg-white p-5">
           <h2 className="text-lg font-bold">Add money</h2>
           <div className="flex flex-wrap gap-2">
-            {PRESETS.map((n) => <button key={n} type="button" aria-pressed={Number(amount) === n} onClick={() => setAmount(String(n))} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${Number(amount) === n ? 'bg-brand text-white' : 'bg-field'}`}>{money(n)}</button>)}
+            {PRESETS.map((n) => <button key={n} type="button" aria-pressed={Number(amount) === n} onClick={() => setAmount(String(n))} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${Number(amount) === n ? 'bg-ink text-white' : 'bg-field'}`}>{money(n)}</button>)}
           </div>
           <Field label="Amount (KSh)" type="number" inputMode="numeric" min="10" max="150000" required value={amount} onChange={(e) => setAmount(e.target.value)} />
           <Field label="M-Pesa number" type="tel" required pattern="0[17][0-9]{8}" placeholder="07XXXXXXXX" value={mpesa} onChange={(e) => setMpesa(e.target.value)} />
@@ -90,7 +90,7 @@ function SellerWallet() {
   return (
     <Page image="money" tint="sage" eyebrow="Wallet" title="Wallet">
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-2 rounded-2xl bg-brand p-6 text-white">
+        <div className="flex flex-col gap-2 rounded-2xl bg-ink p-6 text-white">
           <span className="text-sm">Available to withdraw</span>
           <span className="text-4xl font-bold">{money(data.available)}</span>
           <Button disabled={data.available <= 0} onClick={async () => { if (await run(withdraw(), 'Demo withdrawal done')) reload() }}>Withdraw to M-Pesa</Button>

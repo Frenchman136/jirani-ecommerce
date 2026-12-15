@@ -10,8 +10,8 @@ import VerifiedBadge from './VerifiedBadge'
 // Buttons are rounded squares; round pills are kept for filters, tabs and tags so the two never look alike.
 const styles = {
   primary: 'bg-brand text-white md:shadow-sm hover:bg-[#0f43a3]',
-  accent: 'bg-accent text-[#09265d] md:shadow-sm hover:bg-[#e66d00]',
-  secondary: 'bg-white text-brand ring-1 ring-inset ring-brand/30 hover:bg-brand/5',
+  accent: 'bg-accent text-[#16181d] md:shadow-sm hover:bg-[#e66d00]',
+  secondary: 'bg-white text-ink ring-1 ring-inset ring-line hover:bg-field',
   danger: 'bg-white text-bad ring-1 ring-inset ring-bad/30 hover:bg-bad-bg',
 }
 const sizes = { md: 'min-h-9 rounded-lg px-4 md:min-h-10 md:px-5', sm: 'min-h-8 rounded-lg px-3 text-xs md:min-h-9 md:px-4 md:text-sm' }
@@ -67,7 +67,7 @@ export function Status({ value }) {
   return <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${tones[tone]}`}>{label}</span>
 }
 
-const tints = ['from-[#eaf2ff] to-[#d6e5ff]', 'from-[#fff1e3] to-[#ffe2c4]', 'from-[#ffe9d6] to-[#ffdcb8]', 'from-[#eef2fa] to-[#d5e0f3]']
+const tints = ['from-[#f3f3f5] to-[#dcdee3]', 'from-[#fff1e3] to-[#ffe2c4]', 'from-[#ffe9d6] to-[#ffdcb8]', 'from-[#f3f3f5] to-[#dcdee3]']
 const tintOf = (id) => tints[[...id].reduce((s, c) => s + c.charCodeAt(0), 0) % 4]
 
 const BIG = new Set(['cement', 'tools', 'bread-loaf', 'tablet', 'car-batteries', 'charger-set', 'powerbank', 'earphones-blue', 'veh-boda', 'veh-taxi', 'veh-pickup', 'veh-truck', 'washer', 'cleaning-bucket', 'paint-cans', 'electrical', 'pipes', 'headphones-jbl', 'smartwatch', 'bag-black', 'appliances', 'cleaners', 'wood-furniture', 'quilts', 'kitchen-set', 'eggs', 'beef']) // cut-out photos fill more of the card than the small icons

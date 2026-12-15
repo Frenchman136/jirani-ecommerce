@@ -26,7 +26,7 @@ export default function JobCard({ job, selected, onSelect }) {
         <p className="truncate text-sm text-muted">{job.employer}{job.sellerId && <VerifiedBadge seller={job} size={14} className="ml-1" />}</p>
         <p className="mt-1 text-sm text-muted">{job.kind} · {job.area}{job.distanceKm != null && ` · ${job.distanceKm} km`}</p>
         <div className="mt-2 flex items-center justify-between gap-2">
-          <p className="font-bold text-brand">{job.pay || 'Pay to be discussed'}</p>
+          <p className="font-bold text-ink">{job.pay || 'Pay to be discussed'}</p>
           <p className="text-xs text-muted">{job.applied ? <span className="font-semibold text-ok">You applied</span> : ago(job.postedAt)}</p>
         </div>
       </div>

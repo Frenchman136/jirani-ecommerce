@@ -4,12 +4,12 @@ import { art } from '../art'
 
 // Desktop and tablet: the original rotating hero. Phones: the swipeable offers slider below.
 const slides = [
-  ['Groceries from verified neighbours', 'Shop groceries', '/c/food', 'veggies', 'from-[#eaf2ff] to-[#cfe0ff]'],
+  ['Groceries from verified neighbours', 'Shop groceries', '/c/food', 'veggies', 'from-[#f3f3f5] to-[#dcdee3]'],
   ['Book trusted hands for home repairs', 'Find a service', '/c/repairs', 'toolbox', 'from-[#fff1e3] to-[#ffc999]'],
-  ['A ride or a delivery, from a verified driver', 'Book a ride', '/ride', 'scooterphone', 'from-[#e6eef0] to-[#c3d6dc]'],
-  ['Building materials, delivered from nearby suppliers', 'See suppliers', '/c/suppliers', 'wrench', 'from-[#eef2fa] to-[#c9d4ea]'],
+  ['A ride or a delivery, from a verified driver', 'Book a ride', '/ride', 'scooterphone', 'from-[#f5f1ea] to-[#e5dccd]'],
+  ['Building materials, delivered from nearby suppliers', 'See suppliers', '/c/suppliers', 'wrench', 'from-[#f3f3f5] to-[#dcdee3]'],
   ['Work close to home. See jobs near you', 'Find a job', '/jobs', 'jobman', 'from-[#ffe9d6] to-[#ffd2a8]'],
-  ['Your money is held until you are happy', 'How it works', '/help', 'shield3d', 'from-[#e4eeff] to-[#bcd3fb]'],
+  ['Your money is held until you are happy', 'How it works', '/help', 'shield3d', 'from-[#f3f3f5] to-[#dcdee3]'],
 ]
 
 function Hero() {
@@ -45,12 +45,12 @@ function Hero() {
 
 // Sample offers. Backend: return the live offers for the person's area, in the same shape.
 const offers = [
-  ['Free delivery on orders over KSh 1,000', 'Shop now', '/browse?type=product', 'veggies', 'from-[#eaf2ff] to-[#cfe0ff]'],
+  ['Free delivery on orders over KSh 1,000', 'Shop now', '/browse?type=product', 'veggies', 'from-[#f3f3f5] to-[#dcdee3]'],
   ['Plumbers and cleaners from KSh 500', 'Find a service', '/c/repairs', 'toolbox', 'from-[#fff1e3] to-[#ffc999]'],
-  ['Boda rides from KSh 70. Pay only when you arrive', 'Book a ride', '/ride', 'scooterphone', 'from-[#e6eef0] to-[#c3d6dc]'],
-  ['Building materials delivered from nearby suppliers', 'See suppliers', '/c/suppliers', 'wrench', 'from-[#eef2fa] to-[#c9d4ea]'],
+  ['Boda rides from KSh 70. Pay only when you arrive', 'Book a ride', '/ride', 'scooterphone', 'from-[#f5f1ea] to-[#e5dccd]'],
+  ['Building materials delivered from nearby suppliers', 'See suppliers', '/c/suppliers', 'wrench', 'from-[#f3f3f5] to-[#dcdee3]'],
   ['Hiring this week near you', 'See jobs', '/jobs', 'jobman', 'from-[#ffe9d6] to-[#ffd2a8]'],
-  ['Your money is held until you are happy', 'How it works', '/help', 'shield3d', 'from-[#e4eeff] to-[#bcd3fb]'],
+  ['Your money is held until you are happy', 'How it works', '/help', 'shield3d', 'from-[#f3f3f5] to-[#dcdee3]'],
 ]
 
 function OffersSlider() {
@@ -89,9 +89,9 @@ function OffersSlider() {
         {offers.map(([title, action, to, icon, tint]) => (
           <li key={title} className={`relative flex min-h-36 w-[86%] shrink-0 snap-start items-center justify-between gap-3 rounded-3xl bg-gradient-to-r ${tint} p-5 sm:w-[48.5%]`}>
             <div className="flex min-w-0 flex-col items-start gap-3">
-              <p className="text-xs font-bold tracking-widest text-brand uppercase">Offer</p>
+              <p className="text-xs font-bold tracking-widest text-ink uppercase">Offer</p>
               <p className="font-display text-xl leading-tight font-bold md:text-2xl">{title}</p>
-              <Link to={to} className="flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-3.5 text-sm font-semibold text-brand ring-1 ring-black/5 transition hover:bg-brand hover:text-white">{action}<span aria-hidden="true" className="ml-1">›</span></Link>
+              <Link to={to} className="flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-3.5 text-sm font-semibold text-ink ring-1 ring-black/5 transition hover:bg-brand hover:text-white">{action}<span aria-hidden="true" className="ml-1">›</span></Link>
             </div>
             <img src={art(icon)} alt="" className="h-20 w-auto max-w-[36%] shrink-0 object-contain drop-shadow-lg md:h-24" />
           </li>
@@ -100,7 +100,7 @@ function OffersSlider() {
       <div className="mt-1 flex justify-center">
         {offers.map(([label], i) => (
           <button key={label} type="button" aria-label={`Show offer ${i + 1}`} aria-pressed={i === index} onClick={() => go(i)} className="flex size-8 items-center justify-center">
-            <span className={`h-2 rounded-full transition-all ${i === index ? 'w-5 bg-brand' : 'w-2 bg-ink/25'}`} />
+            <span className={`h-2 rounded-full transition-all ${i === index ? 'w-5 bg-ink' : 'w-2 bg-ink/25'}`} />
           </button>
         ))}
       </div>

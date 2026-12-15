@@ -12,7 +12,7 @@ import { money } from '../config'
 function Tile({ to, icon, title, text }) {
   return (
     <Link to={to} className="flex items-center gap-4 rounded-3xl bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lg">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#eaf2ff] text-brand"><Icon name={icon} /></span>
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-field text-ink"><Icon name={icon} /></span>
       <span className="min-w-0">
         <span className="block font-bold">{title}</span>
         <span className="block text-sm text-muted">{text}</span>
@@ -42,12 +42,12 @@ export default function Account() {
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
       <PageHero eyebrow="Your account" title={user.name} text={`${user.phone} · ${user.roles.join(', ')}`} image="handshake" tint="sage" />
 
-      <Link to="/wallet" className="flex items-center justify-between gap-4 rounded-3xl bg-brand p-5 text-white lg:hidden">
+      <Link to="/wallet" className="flex items-center justify-between gap-4 rounded-3xl bg-ink p-5 text-white lg:hidden">
         <span>
           <span className="block text-sm text-white/80">{mode === 'customer' ? 'Wallet balance' : 'Available to withdraw'}</span>
           <span className="block text-3xl font-bold">{wallet.data ? money(mode === 'customer' ? wallet.data.balance : wallet.data.available) : '...'}</span>
         </span>
-        <span className="flex min-h-10 items-center rounded-full bg-accent px-4 text-sm font-bold text-[#09265d]">{mode === 'customer' ? 'Top up' : 'Open'}</span>
+        <span className="flex min-h-10 items-center rounded-full bg-accent px-4 text-sm font-bold text-[#16181d]">{mode === 'customer' ? 'Top up' : 'Open'}</span>
       </Link>
 
       {user.roles.length > 1 && (
@@ -75,7 +75,7 @@ export default function Account() {
       <Card>
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-lg font-bold">Recent orders</h2>
-          <Link to="/orders" className="text-sm font-semibold text-brand">See all</Link>
+          <Link to="/orders" className="text-sm font-semibold text-ink">See all</Link>
         </div>
         {orders.data && !orders.data.length && <p className="text-muted">No orders yet.</p>}
         {orders.data?.slice(0, 3).map((o) => (

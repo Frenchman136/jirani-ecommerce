@@ -48,13 +48,13 @@ export default function Layout() {
       <PromoStrip />
       <div className="print:hidden hidden border-b border-line bg-field/60 text-xs lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
-          <Link to="/vendor" className="flex items-center gap-1.5 font-semibold text-brand hover:underline">
+          <Link to="/vendor" className="flex items-center gap-1.5 font-semibold text-ink hover:underline">
             <Icon name="Sell" size={14} />Sell on {APP_NAME}
           </Link>
           <nav aria-label="More from Jirani" className="flex items-center gap-6 font-semibold text-muted">
-            {[['/markets', 'Markets'], ['/ride', 'Rides'], ['/jobs', 'Jobs'], ['/post-job', 'Get quotes']].map(([to, label]) => <Link key={to} to={to} className="transition hover:text-brand">{label}</Link>)}
+            {[['/markets', 'Markets'], ['/ride', 'Rides'], ['/jobs', 'Jobs'], ['/post-job', 'Get quotes']].map(([to, label]) => <Link key={to} to={to} className="transition hover:text-ink">{label}</Link>)}
           </nav>
-          <Link to="/help" className="font-semibold text-muted transition hover:text-brand">Help</Link>
+          <Link to="/help" className="font-semibold text-muted transition hover:text-ink">Help</Link>
         </div>
       </div>
       <header ref={bar} className="print:hidden sticky top-0 z-30 border-b border-line bg-white lg:bg-white/90 lg:backdrop-blur-xl">
@@ -67,7 +67,7 @@ export default function Layout() {
             <Bell />
             <Link to="/cart" aria-label={`Cart (${count})`} className="relative flex min-h-11 items-center gap-2 px-1 text-sm font-semibold">
               <span key={count} className={`relative ${count > 0 ? 'bump' : ''}`}><Icon name="Cart" size={26} />
-                {count > 0 && <span key={count} aria-hidden="true" className="pop absolute -top-1.5 -right-2 flex min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-[#09265d]">{count}</span>}
+                {count > 0 && <span key={count} aria-hidden="true" className="pop absolute -top-1.5 -right-2 flex min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-[#16181d]">{count}</span>}
               </span>
               <span className="hidden lg:inline">Cart</span>
             </Link>
@@ -80,7 +80,7 @@ export default function Layout() {
       {pathname === '/' && (
         <div className="print:hidden border-b border-line bg-white lg:hidden">
           <nav aria-label="More from Jirani" className="mx-auto grid max-w-7xl grid-cols-4 border-t border-line text-center lg:hidden">
-            {[['/markets', 'Markets'], ['/ride', 'Rides'], ['/jobs', 'Jobs'], ['/post-job', 'Get quotes']].map(([to, label]) => <Link key={to} to={to} className="flex min-h-10 items-center justify-center px-2 text-sm font-semibold text-brand whitespace-nowrap">{label}</Link>)}
+            {[['/markets', 'Markets'], ['/ride', 'Rides'], ['/jobs', 'Jobs'], ['/post-job', 'Get quotes']].map(([to, label]) => <Link key={to} to={to} className="flex min-h-10 items-center justify-center px-2 text-sm font-semibold text-ink whitespace-nowrap">{label}</Link>)}
           </nav>
         </div>
       )}

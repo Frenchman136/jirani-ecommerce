@@ -31,9 +31,9 @@ export function JobBody({ id, panel }) {
         </div>
       </div>
       <div className="flex flex-wrap gap-2"><Pill>{j.kind}</Pill><Pill>{j.area}{j.distanceKm != null && ` · ${j.distanceKm} km`}</Pill><Pill>Posted {ago(j.postedAt).toLowerCase()}</Pill></div>
-      <div className="rounded-2xl bg-brand/10 p-4"><p className="text-xs font-semibold text-muted">Pay</p><p className="text-2xl font-bold text-brand">{j.pay || 'To be discussed'}</p></div>
+      <div className="rounded-2xl bg-field p-4"><p className="text-xs font-semibold text-muted">Pay</p><p className="text-2xl font-bold text-ink">{j.pay || 'To be discussed'}</p></div>
       <div><h2 className="mb-1 font-bold">About the job</h2><p className="whitespace-pre-line">{j.description}</p></div>
-      {j.sellerId && <Link to={`/business/${j.sellerId}`} className="font-semibold text-brand">See {j.employer} ›</Link>}
+      {j.sellerId && <Link to={`/business/${j.sellerId}`} className="font-semibold text-ink">See {j.employer} ›</Link>}
       <p role="note" className="rounded-2xl bg-held-bg p-3 text-sm text-held">{FEE_WARNING}</p>
 
       {j.status !== 'open' && <ErrorNote text="This job has been filled." />}
@@ -55,7 +55,7 @@ export default function JobDetail() {
   const { id } = useParams()
   return (
     <div className="fade-in mx-auto flex max-w-2xl flex-col gap-3 px-3 py-4 md:px-4">
-      <Link to="/jobs" className="text-sm font-semibold text-brand">‹ All jobs</Link>
+      <Link to="/jobs" className="text-sm font-semibold text-ink">‹ All jobs</Link>
       <div className="rounded-3xl bg-white p-5"><JobBody id={id} /></div>
     </div>
   )

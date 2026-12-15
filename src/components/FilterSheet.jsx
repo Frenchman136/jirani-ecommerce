@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 const toggles = [['open', '1', 'Open now'], ['rating', '4', '4 stars and up'], ['within', '1', 'Within 1 km']]
-const choice = (on) => `flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition ${on ? 'bg-brand text-white' : 'bg-field text-ink'}`
+const choice = (on) => `flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition ${on ? 'bg-ink text-white' : 'bg-field text-ink'}`
 
 // Phones only: one Filters button that opens a bottom sheet, instead of a long row of chips. Every tap applies at once.
 export default function FilterSheet({ params, set, groupFilters = [], count }) {

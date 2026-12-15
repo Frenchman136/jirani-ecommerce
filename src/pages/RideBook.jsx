@@ -33,7 +33,7 @@ export default function RideBook() {
   }
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link to="/ride" className="font-semibold text-brand hover:underline">Transport</Link> / <Link to={`/ride/${typeId}`} className="font-semibold text-brand hover:underline">{type.label}</Link> / {d?.name || '…'}</nav>
+      <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link to="/ride" className="font-semibold text-ink hover:underline">Transport</Link> / <Link to={`/ride/${typeId}`} className="font-semibold text-ink hover:underline">{type.label}</Link> / {d?.name || '…'}</nav>
       <h1 className="text-2xl font-bold tracking-tight md:text-4xl">{d ? `Book ${d.name}` : 'Book a driver'}</h1>
       {!d ? <p className="text-muted">Loading…</p> : (
         <form onSubmit={submit} aria-label="Book a ride" className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">

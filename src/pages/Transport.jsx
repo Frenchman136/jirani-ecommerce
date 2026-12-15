@@ -45,7 +45,7 @@ function Job({ job, reload, goTo }) {
       </div>
       {ride && job.driverId && job.status === 'paid' && <p className="text-sm font-semibold text-[#b34f00]">The passenger chose you. Please answer soon.</p>}
       <Route job={job} />
-      {(ride ? RIDE_NEXT : NEXT)[job.status] && <p className="rounded-2xl bg-brand/10 p-3 text-sm"><span className="font-semibold text-brand">{(ride ? RIDE_NEXT : NEXT)[job.status][0]}. </span>{(ride ? RIDE_NEXT : NEXT)[job.status][1]}</p>}
+      {(ride ? RIDE_NEXT : NEXT)[job.status] && <p className="rounded-2xl bg-field p-3 text-sm"><span className="font-semibold text-ink">{(ride ? RIDE_NEXT : NEXT)[job.status][0]}. </span>{(ride ? RIDE_NEXT : NEXT)[job.status][1]}</p>}
       {ride ? (
         <>
           {job.status === 'paid' && (
@@ -131,7 +131,7 @@ export default function Transport() {
       )}
       {rideData && <Prices key={`${rideData.rate.base}-${rideData.rate.perKm}-${rideData.rate.min}`} rate={rideData.rate} type={rideData.type} reload={reloadRides} />}
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-3xl bg-brand p-4 text-white"><p className="text-xs font-semibold opacity-80">Earned so far</p><p className="font-display text-3xl font-bold">{money(earned)}</p></div>
+        <div className="rounded-3xl bg-ink p-4 text-white"><p className="text-xs font-semibold opacity-80">Earned so far</p><p className="font-display text-3xl font-bold">{money(earned)}</p></div>
         <div className="rounded-3xl bg-white p-4"><p className="text-xs font-semibold text-muted">Completed</p><p className="font-display text-3xl font-bold">{groups.done.length}</p></div>
       </div>
       <div className="no-bar flex gap-2 overflow-x-auto" role="group" aria-label="Deliveries">

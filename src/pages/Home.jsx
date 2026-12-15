@@ -26,7 +26,7 @@ function Box({ title, items, to }) {
           </Link>
         ))}
       </div>
-      <Link to={to} className="mt-3 text-sm font-semibold text-brand">See all</Link>
+      <Link to={to} className="mt-3 text-sm font-semibold text-ink">See all</Link>
     </section>
   )
 }
@@ -36,7 +36,7 @@ const boxes = [['Groceries near you', 'food'], ['For your home', 'home'], ['Home
 const steps = [['', 'Find it nearby', 'Browse verified shops, providers and jobs close to you.'], ['', 'Pay safely', 'Your payment is held. The seller can see it but cannot withdraw it yet.'], ['', 'Release when happy', 'A rider brings it, you confirm, and the seller is paid.']]
 function HowItWorks() {
   return (
-    <section aria-label="How it works" className="hidden rounded-[2rem] bg-brand px-6 py-8 text-white md:block md:px-10">
+    <section aria-label="How it works" className="hidden rounded-[2rem] bg-ink px-6 py-8 text-white md:block md:px-10">
       <h2 className="mb-6 text-2xl font-bold tracking-tight md:text-3xl">How Jirani works</h2>
       <ol className="grid gap-6 md:grid-cols-3 md:gap-10">
         {steps.map(([, title, text], i) => (
@@ -60,7 +60,7 @@ function Promo({ to, tint, label, title, text, action, icon, image }) {
         <p className="max-w-xs text-sm text-muted">{text}</p>
         <span className="mt-3 flex min-h-11 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-sm transition group-hover:bg-[#0f43a3]">{action}</span>
       </div>
-      {image ? <img src={art(image)} alt="" loading="lazy" className="tilt h-32 w-auto max-w-[45%] shrink-0 object-contain drop-shadow-xl" /> : <span aria-hidden="true" className="hidden size-28 shrink-0 items-center justify-center rounded-full bg-white/60 text-brand sm:flex"><Icon name={icon} size={52} /></span>}
+      {image ? <img src={art(image)} alt="" loading="lazy" className="tilt h-32 w-auto max-w-[45%] shrink-0 object-contain drop-shadow-xl" /> : <span aria-hidden="true" className="hidden size-28 shrink-0 items-center justify-center rounded-full bg-white/60 text-ink sm:flex"><Icon name={icon} size={52} /></span>}
     </Link>
   )
 }
@@ -74,7 +74,7 @@ function NearbyMalls() {
     <section aria-label="Markets near you" className="rounded-3xl bg-white p-4">
       <div className="mb-1 flex flex-wrap items-center gap-x-3">
         <h2 className="text-xl font-bold tracking-tight">Markets near you</h2>
-        <Link to="/markets" className="text-sm font-semibold text-brand">Change distance or see map</Link>
+        <Link to="/markets" className="text-sm font-semibold text-ink">Change distance or see map</Link>
       </div>
       <p className="mb-3 hidden text-sm text-muted md:block">A market gathers every shop, provider and job within a few kilometres of a place.</p>
       <div className="no-bar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
@@ -95,7 +95,7 @@ function Businesses() {
       <div className="no-bar flex snap-x gap-3 overflow-x-auto pb-2">
         {data.map((b) => (
           <Link key={b.id} to={`/business/${b.id}`} className="flex w-56 shrink-0 snap-start items-center gap-3 rounded-2xl bg-field p-3 transition hover:-translate-y-0.5 hover:shadow-md">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white">{b.name[0]}</span>
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-lg font-bold text-white">{b.name[0]}</span>
             <span className="min-w-0"><span className="flex items-center gap-1 font-semibold"><span className="truncate">{b.name}</span><VerifiedBadge seller={b} size={15} /></span><span className="block truncate text-xs text-muted">{b.area}</span></span>
           </Link>
         ))}
@@ -134,8 +134,8 @@ export default function Home() {
         ))}
       </div>
       <div className="hidden gap-4 md:grid md:grid-cols-3">
-        <Promo to="/ride" tint="bg-[#e6eef0]" label="Transport" title="Need a ride or a haul?" text="Boda, taxi, pickup or truck from a verified driver near you." action="Book a ride" icon="Ride" image="scooterphone" />
-        <Promo to="/post-job" tint="bg-[#eaf2ff]" label="Services" title="Need something fixed or cleaned?" text="Send a photo and compare prices from verified providers." action="Get quotes" icon="Repairs" />
+        <Promo to="/ride" tint="bg-[#f5f1ea]" label="Transport" title="Need a ride or a haul?" text="Boda, taxi, pickup or truck from a verified driver near you." action="Book a ride" icon="Ride" image="scooterphone" />
+        <Promo to="/post-job" tint="bg-[#f3f3f5]" label="Services" title="Need something fixed or cleaned?" text="Send a photo and compare prices from verified providers." action="Get quotes" icon="Repairs" />
         <Promo to="/jobs" tint="bg-[#fff1e3]" label="Jobs" title="Looking for work, or workers?" text="See jobs from businesses and neighbours near you." action="See jobs" icon="Briefcase" image="jobman" />
       </div>
       {ESTATES.includes(location) && <Row title={`In ${location}`} items={of((i) => i.seller.area === location)} />}

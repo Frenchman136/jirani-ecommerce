@@ -12,7 +12,7 @@ import { Button, Empty, Field, Grid, Loading, Page } from '../components/ui'
 import { ESTATES, PLACES } from '../config'
 import { km } from '../geo'
 
-const COLOURS = ['bg-brand', 'bg-accent', 'bg-[#c9962b]', 'bg-[#3f7f86]', 'bg-[#7a4a6b]']
+const COLOURS = ['bg-ink', 'bg-accent', 'bg-[#c9962b]', 'bg-[#3f7f86]', 'bg-[#7a4a6b]']
 
 function Shop({ shop, index = 0 }) {
   return (
@@ -37,7 +37,7 @@ function EventCard({ e, onChange }) {
   const day = when(e.date)
   return (
     <article className="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-line">
-      <div aria-hidden="true" className="flex size-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-brand text-white">
+      <div aria-hidden="true" className="flex size-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-ink text-white">
         <span className="text-xs font-semibold uppercase tracking-wide">{day.toLocaleDateString('en-KE', { month: 'short' })}</span>
         <span className="font-display text-2xl font-bold leading-none">{day.getDate()}</span>
       </div>
@@ -48,7 +48,7 @@ function EventCard({ e, onChange }) {
         <p className="mt-1 text-xs text-muted">Hosted by {e.host} · {e.goingCount} going</p>
         <div className="mt-2 flex flex-wrap gap-2">
           <button type="button" aria-pressed={e.imGoing} disabled={!user} title={user ? '' : 'Sign in to join'} onClick={async () => { if (await run(toggleGoing(e.id))) onChange() }}
-            className={`min-h-9 rounded-full px-4 text-sm font-semibold ring-1 transition ${e.imGoing ? 'bg-brand text-white ring-brand' : 'bg-white ring-line hover:bg-field'}`}>
+            className={`min-h-9 rounded-full px-4 text-sm font-semibold ring-1 transition ${e.imGoing ? 'bg-ink text-white ring-brand' : 'bg-white ring-line hover:bg-field'}`}>
             {e.imGoing ? 'You are going' : "I'm going"}
           </button>
           {e.mine && <button type="button" onClick={async () => { if (window.confirm('Remove this event?') && await run(removeEvent(e.id), 'Event removed')) onChange() }} className="min-h-9 rounded-full px-4 text-sm font-semibold text-bad ring-1 ring-line">Remove</button>}
@@ -94,18 +94,18 @@ export default function Mall() {
   const tabs = [['overview', 'Overview'], ['shops', `Businesses (${m.stores})`], ['products', `Products (${m.products})`], ['services', `Services (${m.services})`], ['jobs', `Jobs (${m.jobs})`], ['events', `Events (${m.eventList.length})`]]
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
-      <Link to="/markets" className="text-sm font-semibold text-brand">‹ All markets</Link>
+      <Link to="/markets" className="text-sm font-semibold text-ink">‹ All markets</Link>
       <PageHero eyebrow="Market" title={m.name} text={`Everything within ${m.radiusKm} km of ${m.estate}${m.km != null ? (m.km === 0 ? ' · you are here' : ` · ${m.km} km from you`) : ''}`} image="mall" tint="sage">
         <div className="flex flex-wrap gap-2 text-sm font-semibold">
           {[`${m.stores} businesses`, `${m.openNow} open now`, `${m.products + m.services} listings`, m.rating ? `★ ${m.rating.average} (${m.rating.count})` : 'No reviews yet'].map((t) => <span key={t} className="rounded-full bg-white/80 px-3 py-1.5">{t}</span>)}
         </div>
       </PageHero>
       <div role="tablist" aria-label="Inside this market" className="flex gap-2 no-bar overflow-x-auto pb-1">
-        {tabs.map(([key, label]) => <button key={key} role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold ring-1 transition ${tab === key ? 'bg-brand text-white ring-brand' : 'bg-white ring-line hover:bg-field'}`}>{label}</button>)}
+        {tabs.map(([key, label]) => <button key={key} role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold ring-1 transition ${tab === key ? 'bg-ink text-white ring-brand' : 'bg-white ring-line hover:bg-field'}`}>{label}</button>)}
       </div>
       {tab === 'overview' && (
         <>
-          <Panel title="Businesses here" tint="sand" action={<button onClick={() => setTab('shops')} className="text-sm font-semibold text-brand">See all</button>}>
+          <Panel title="Businesses here" tint="sand" action={<button onClick={() => setTab('shops')} className="text-sm font-semibold text-ink">See all</button>}>
             <div aria-label="Businesses" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{m.shops.slice(0, 6).map((s, i) => <Shop key={s.id} shop={s} index={i} />)}</div>
           </Panel>
           <Row title="Products in this market" items={products.slice(0, 12)} />
@@ -118,7 +118,7 @@ export default function Mall() {
       {tab === 'services' && (services.length ? <Grid items={services} /> : <Empty text="No services in this market yet." />)}
       {tab === 'events' && (
         <div className="flex flex-col gap-3">
-          {user ? <div><Button variant={posting ? 'secondary' : 'primary'} aria-expanded={posting} onClick={() => setPosting(!posting)}>{posting ? 'Close' : 'Post an event'}</Button></div> : <p className="text-sm text-muted"><Link to="/sign-in" state={{ from: `/markets/${m.id}` }} className="font-semibold text-brand underline">Sign in</Link> to post an event or say you are going.</p>}
+          {user ? <div><Button variant={posting ? 'secondary' : 'primary'} aria-expanded={posting} onClick={() => setPosting(!posting)}>{posting ? 'Close' : 'Post an event'}</Button></div> : <p className="text-sm text-muted"><Link to="/sign-in" state={{ from: `/markets/${m.id}` }} className="font-semibold text-ink underline">Sign in</Link> to post an event or say you are going.</p>}
           {posting && <EventForm mall={m} onDone={() => { setPosting(false); reload() }} />}
           {m.eventList.length ? m.eventList.map((e) => <EventCard key={e.id} e={e} onChange={reload} />) : <Empty text="No events coming up in this market." />}
         </div>

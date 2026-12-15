@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 const toggles = [['open', '1', 'Open now'], ['rating', '4', '4 stars and up'], ['within', '1', 'Within 1 km']]
-const chip = (on) => `flex min-h-9 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold transition active:scale-95 md:min-h-11 md:px-4 ${on ? 'bg-brand text-white' : 'bg-white hover:bg-white/70'}`
+const chip = (on) => `flex min-h-9 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold transition active:scale-95 md:min-h-11 md:px-4 ${on ? 'bg-ink text-white' : 'bg-white hover:bg-white/70'}`
 
 // One chip that opens a small panel next to it. The panel is fixed so a sideways-scrolling row cannot clip it.
 function Pop({ label, on, children }) {
@@ -59,7 +59,7 @@ export default function FilterChips({ params, set, groupFilters = [], count, sho
     <div role="group" aria-label="Filters" className="flex items-center gap-2">
       {showType && (
         <Pop label={type === 'product' ? 'Type: Products' : type === 'service' ? 'Type: Services' : 'Type'} on={!!type}>
-          {(close) => <div className="flex flex-col">{[[null, 'All'], ['product', 'Products'], ['service', 'Services']].map(([v, l]) => <button key={l} type="button" aria-pressed={type === v} onClick={() => { set({ type: v, group: null, category: null }); close() }} className={`min-h-11 rounded-xl px-3 text-left text-sm hover:bg-field ${type === v ? 'font-bold text-brand' : ''}`}>{l}</button>)}</div>}
+          {(close) => <div className="flex flex-col">{[[null, 'All'], ['product', 'Products'], ['service', 'Services']].map(([v, l]) => <button key={l} type="button" aria-pressed={type === v} onClick={() => { set({ type: v, group: null, category: null }); close() }} className={`min-h-11 rounded-xl px-3 text-left text-sm hover:bg-field ${type === v ? 'font-bold text-ink' : ''}`}>{l}</button>)}</div>}
         </Pop>
       )}
       {toggles.map(([key, value, label]) => {
@@ -73,13 +73,13 @@ export default function FilterChips({ params, set, groupFilters = [], count, sho
           <Pop key={f.key} label={current ? `${f.label}: ${current}` : f.label} on={!!current}>
             {(close) => (
               <div className="flex max-h-72 flex-col overflow-y-auto">
-                {['', ...f.values].map((v) => <button key={v} type="button" aria-pressed={(current || '') === v} onClick={() => { set({ [`a_${f.key}`]: v }); close() }} className={`min-h-11 rounded-xl px-3 text-left text-sm hover:bg-field ${(current || '') === v ? 'font-bold text-brand' : ''}`}>{v || 'Any'}</button>)}
+                {['', ...f.values].map((v) => <button key={v} type="button" aria-pressed={(current || '') === v} onClick={() => { set({ [`a_${f.key}`]: v }); close() }} className={`min-h-11 rounded-xl px-3 text-left text-sm hover:bg-field ${(current || '') === v ? 'font-bold text-ink' : ''}`}>{v || 'Any'}</button>)}
               </div>
             )}
           </Pop>
         )
       })}
-      {count > 0 && <button type="button" onClick={() => set(Object.fromEntries([...['min', 'max', 'rating', 'within', 'open'], ...groupFilters.map((f) => `a_${f.key}`)].map((k) => [k, ''])))} className="min-h-11 shrink-0 px-2 text-sm font-semibold text-brand">Clear all</button>}
+      {count > 0 && <button type="button" onClick={() => set(Object.fromEntries([...['min', 'max', 'rating', 'within', 'open'], ...groupFilters.map((f) => `a_${f.key}`)].map((k) => [k, ''])))} className="min-h-11 shrink-0 px-2 text-sm font-semibold text-ink">Clear all</button>}
     </div>
   )
 }

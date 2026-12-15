@@ -20,11 +20,11 @@ export default function PromoStrip() {
   const m = MESSAGES[i]
   const close = () => { setHidden(true); try { sessionStorage.setItem('jirani-promo', '1') } catch { /* private window */ } }
   return (
-    <div className="print:hidden relative bg-brand text-white">
+    <div className="print:hidden relative bg-field text-ink">
       <p key={i} className="fade-in mx-auto max-w-7xl px-10 py-2 leading-snug flex min-h-12 items-center justify-center sm:min-h-0 text-center text-xs font-semibold sm:text-sm">
         {m.text}{m.to && <> <Link to={m.to} className="underline underline-offset-2">{m.action}</Link></>}
       </p>
-      <button type="button" aria-label="Close announcement" onClick={close} className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-white/80 hover:bg-white/10">×</button>
+      <button type="button" aria-label="Close announcement" onClick={close} className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-ink/60 hover:bg-white/10">×</button>
     </div>
   )
 }

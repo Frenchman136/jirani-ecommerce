@@ -20,7 +20,7 @@ export default function RoleSwitcher({ className = '', onPick }) {
     <div role="radiogroup" aria-label="Switch role" className={`flex flex-wrap gap-2 ${className}`}>
       {roles.map((r) => (
         <button key={r} type="button" role="radio" aria-checked={mode === r} onClick={() => { setMode(r); navigate(MODES[r].home); onPick?.() }}
-          className={`min-h-10 rounded-full px-4 text-sm font-semibold transition ${mode === r ? 'bg-brand text-white' : 'bg-white text-ink ring-1 ring-line hover:bg-field'}`}>
+          className={`min-h-10 rounded-full px-4 text-sm font-semibold transition ${mode === r ? 'bg-ink text-white' : 'bg-white text-ink ring-1 ring-line hover:bg-field'}`}>
           {MODES[r].label}
         </button>
       ))}

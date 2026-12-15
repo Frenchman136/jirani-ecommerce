@@ -22,7 +22,7 @@ export default function CategoryPage() {
   const best = items.filter((i) => i.rating).sort((a, b) => b.rating.average - a.rating.average)
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
-      <p className="text-sm text-muted"><Link to="/" className="text-brand">Home</Link> / {group.name}</p>
+      <p className="text-sm text-muted"><Link to="/" className="text-ink">Home</Link> / {group.name}</p>
       <div className="rounded-3xl bg-white p-5">
         <h1 className="text-3xl font-bold tracking-tight">{group.name}</h1>
         <p className="text-muted">{listings.data.total} listing{listings.data.total !== 1 && 's'} near you and across the city</p>

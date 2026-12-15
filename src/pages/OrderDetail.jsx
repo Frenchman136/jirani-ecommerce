@@ -55,7 +55,7 @@ export default function OrderDetail() {
           <ol className="flex flex-col gap-3">
             {steps.map(([key, label], i) => (
               <li key={key} className="flex items-center gap-3">
-                <span className={`flex size-7 items-center justify-center rounded-full text-xs font-bold ${i <= current ? 'bg-brand text-white' : 'bg-field text-muted'}`}>{i + 1}</span>
+                <span className={`flex size-7 items-center justify-center rounded-full text-xs font-bold ${i <= current ? 'bg-ink text-white' : 'bg-field text-muted'}`}>{i + 1}</span>
                 <span className={`flex-1 ${i <= current ? 'font-semibold' : 'text-muted'}`}>{label}</span>
                 {i <= current && when(o, key) && <span className="text-xs text-muted">{when(o, key)}</span>}
               </li>

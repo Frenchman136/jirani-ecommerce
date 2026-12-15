@@ -22,7 +22,7 @@ export default function RideRequest() {
   const cheapest = list.length > 1 ? Math.min(...list.map((d) => d.minFare)) : null
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link to="/ride" className="font-semibold text-brand hover:underline">Transport</Link> / {type.label}</nav>
+      <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link to="/ride" className="font-semibold text-ink hover:underline">Transport</Link> / {type.label}</nav>
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight md:text-4xl">Available {type.label.toLowerCase()} drivers</h1>

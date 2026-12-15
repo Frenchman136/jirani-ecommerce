@@ -2,11 +2,11 @@ import { art } from '../art'
 
 // The same soft gradients as the home page, so inner pages belong to the same site.
 export const TINTS = {
-  sage: 'from-[#eaf2ff] to-[#cfe0ff]',
-  sand: 'from-[#eef2fa] to-[#c9d4ea]',
+  sage: 'from-[#f3f3f5] to-[#dcdee3]',
+  sand: 'from-[#f3f3f5] to-[#dcdee3]',
   apricot: 'from-[#fff1e3] to-[#ffc999]',
   clay: 'from-[#ffe9d6] to-[#ffd2a8]',
-  mint: 'from-[#e4eeff] to-[#bcd3fb]',
+  mint: 'from-[#f3f3f5] to-[#dcdee3]',
 }
 
 // A page opener: small label, big serif title, one line of help, optional controls, and 3D art on the right.
@@ -15,7 +15,7 @@ export default function PageHero({ eyebrow, title, text, image, tint = 'sage', e
     <section className={`md:relative md:overflow-hidden md:rounded-[2rem] md:bg-gradient-to-r ${TINTS[tint] || TINTS.sage}`}>
       <div className="flex items-center justify-between gap-4 px-1 py-1 md:px-10 md:py-8">
         <div className="flex min-w-0 flex-col gap-2">
-          {eyebrow && <p className="hidden text-xs font-bold tracking-[0.18em] text-brand uppercase md:block">{eyebrow}</p>}
+          {eyebrow && <p className="hidden text-xs font-bold tracking-[0.18em] text-ink uppercase md:block">{eyebrow}</p>}
           <h1 className="max-w-2xl text-2xl font-bold tracking-tight md:text-5xl">{title}</h1>
           {text && <p className="hidden max-w-xl text-muted md:block md:text-lg md:text-ink/70">{text}</p>}
           {children && <div className="mt-2">{children}</div>}

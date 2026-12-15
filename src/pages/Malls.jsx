@@ -43,7 +43,7 @@ export default function Malls() {
   const navigate = useNavigate()
   const { data, loading } = useData(() => getMalls({ near: location, within }), [location, within])
   const set = (patch) => setParams({ within: String(within), view, ...patch }, { replace: true })
-  const chip = (on) => `min-h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-sm md:min-h-10 md:px-4 font-semibold transition ${on ? 'bg-brand text-white shadow-sm' : 'bg-white/80 hover:bg-white'}`
+  const chip = (on) => `min-h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-sm md:min-h-10 md:px-4 font-semibold transition ${on ? 'bg-ink text-white shadow-sm' : 'bg-white/80 hover:bg-white'}`
   const applyCustom = (e) => { e.preventDefault(); const n = Number(custom); if (n >= 1 && n <= 100) { set({ within: String(Math.round(n)) }); setCustom('') } }
   return (
     <div className="fade-in mx-auto flex max-w-7xl flex-col gap-4 px-3 py-4 md:px-4">
@@ -60,7 +60,7 @@ export default function Malls() {
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted" role="status">{data ? `${data.length} ${data.length === 1 ? 'market' : 'markets'} within ${within} km` : ''}</p>
         <div className="flex gap-1 rounded-full bg-white p-1 ring-1 ring-line" role="group" aria-label="View">
-          {['list', 'map'].map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => set({ view: v })} className={`min-h-8 rounded-full px-4 text-sm font-semibold capitalize ${view === v ? 'bg-brand text-white' : 'text-muted'}`}>{v}</button>)}
+          {['list', 'map'].map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => set({ view: v })} className={`min-h-8 rounded-full px-4 text-sm font-semibold capitalize ${view === v ? 'bg-ink text-white' : 'text-muted'}`}>{v}</button>)}
         </div>
       </div>
       {loading && <Loading />}

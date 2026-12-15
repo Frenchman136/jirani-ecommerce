@@ -32,7 +32,7 @@ export function CategoryMenu() {
   const [active, setActive] = useState(null)
   useEffect(() => { getCategoryTree().then(setTree) }, [])
   const shown = tree.find((g) => g.id === active) || tree[0]
-  const groupLink = (g) => <Link to={`/c/${g.id}`} className={`${item} font-semibold text-brand`}>All in {g.name}</Link>
+  const groupLink = (g) => <Link to={`/c/${g.id}`} className={`${item} font-semibold text-ink`}>All in {g.name}</Link>
   return (
     <div ref={box} className="relative">
       <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)} className="flex min-h-9 items-center gap-1 rounded-full bg-field px-3 text-sm font-semibold">
@@ -42,7 +42,7 @@ export function CategoryMenu() {
         <div role="menu" className="slide-up fixed inset-x-0 top-0 bottom-0 z-40 overflow-y-auto bg-white p-4 pb-24 lg:absolute lg:inset-auto lg:top-full lg:left-0 lg:mt-2 lg:w-[40rem] lg:rounded-3xl lg:p-3 lg:shadow-2xl lg:ring-1 lg:ring-line">
           <div className="mb-2 flex items-center justify-between lg:hidden">
             <p className="text-xl font-bold">All categories</p>
-            <button type="button" onClick={() => setOpen(false)} className="min-h-11 px-2 text-sm font-semibold text-brand">Close</button>
+            <button type="button" onClick={() => setOpen(false)} className="min-h-11 px-2 text-sm font-semibold text-ink">Close</button>
           </div>
           {/* Phone: groups open in place. Computer: groups on the left, their categories on the right. */}
           <div className="lg:grid lg:grid-cols-[15rem_1fr] lg:gap-2">
@@ -72,7 +72,7 @@ export function CategoryMenu() {
               </div>
             )}
           </div>
-          <Link to="/browse" className={`${item} mt-2 border-t border-line font-semibold text-brand`}>See everything</Link>
+          <Link to="/browse" className={`${item} mt-2 border-t border-line font-semibold text-ink`}>See everything</Link>
         </div>
       )}
     </div>
@@ -114,11 +114,11 @@ export function GroupNav() {
                 <div className="mx-auto grid max-w-7xl gap-8 px-4 py-6" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr)) 18rem` }}>
                   {Array.from({ length: cols }, (_, i) => g.categories.slice(i * per, (i + 1) * per)).map((chunk, i) => (
                     <div key={i}>
-                      {i === 0 && <Link to={`/c/${g.id}`} className="mb-1 block px-3 text-xs font-bold tracking-wider text-brand uppercase hover:underline">{g.name}</Link>}
+                      {i === 0 && <Link to={`/c/${g.id}`} className="mb-1 block px-3 text-xs font-bold tracking-wider text-ink uppercase hover:underline">{g.name}</Link>}
                       {i > 0 && <p aria-hidden="true" className="mb-1 px-3 text-xs">&nbsp;</p>}
                       {chunk.map((c) => (
                         <Link key={c.name} to={`/browse?category=${encodeURIComponent(c.name)}`} onMouseEnter={() => setCat(c.name)} onFocus={() => setCat(c.name)}
-                          className={`flex min-h-11 items-center justify-between border-b border-line px-3 text-sm transition hover:bg-field hover:text-brand ${cat === c.name ? 'bg-field text-brand' : ''}`}>
+                          className={`flex min-h-11 items-center justify-between border-b border-line px-3 text-sm transition hover:bg-field hover:text-ink ${cat === c.name ? 'bg-field text-ink' : ''}`}>
                           {c.name}<span className="text-xs text-muted">{c.subs.length > 0 ? '›' : c.count}</span>
                         </Link>
                       ))}
@@ -127,8 +127,8 @@ export function GroupNav() {
                   <aside aria-label={shown ? shown.name : g.name} className="rounded-2xl bg-field p-4">
                     {shown?.subs.length > 0 ? (
                       <>
-                        <p className="mb-1 text-xs font-bold tracking-wider text-brand uppercase">{shown.name}</p>
-                        {shown.subs.map((x) => <Link key={x.name} to={`/browse?category=${encodeURIComponent(shown.name)}&a_${g.subKey}=${encodeURIComponent(x.name)}`} className="flex min-h-10 items-center justify-between border-b border-line/70 text-sm hover:text-brand">{x.name}<span className="text-xs text-muted">{x.count}</span></Link>)}
+                        <p className="mb-1 text-xs font-bold tracking-wider text-ink uppercase">{shown.name}</p>
+                        {shown.subs.map((x) => <Link key={x.name} to={`/browse?category=${encodeURIComponent(shown.name)}&a_${g.subKey}=${encodeURIComponent(x.name)}`} className="flex min-h-10 items-center justify-between border-b border-line/70 text-sm hover:text-ink">{x.name}<span className="text-xs text-muted">{x.count}</span></Link>)}
                       </>
                     ) : (
                       <Link to={`/c/${g.id}`} className="flex h-full flex-col items-center justify-center gap-3 text-center">
@@ -161,7 +161,7 @@ export function AccountMenu() {
   return (
     <div ref={box} className="relative hidden lg:block">
       <button type="button" aria-label="Account menu" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)} className="flex min-h-11 items-center gap-2 text-sm font-semibold">
-        <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-brand text-white">{user.name.trim().charAt(0).toUpperCase()}</span>
+        <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-ink text-white">{user.name.trim().charAt(0).toUpperCase()}</span>
         <span aria-hidden="true" className="max-w-28 truncate">Hi, {user.name.trim().split(' ')[0]}</span>
         <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="m6 9 6 6 6-6" /></svg>
       </button>

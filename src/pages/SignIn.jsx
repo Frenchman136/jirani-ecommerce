@@ -27,7 +27,7 @@ export default function SignIn() {
           <Field label="Your name" required value={form.name} onChange={set('name')} />
           <Field label="Phone number" type="tel" required pattern="0[17][0-9]{8}" placeholder="07XXXXXXXX" value={form.phone} onChange={set('phone')} />
           {sent && <Field label="Verification code (demo: any 4 digits)" inputMode="numeric" required pattern="[0-9]{4}" value={form.otp} onChange={set('otp')} />}
-          <p className="text-sm text-muted">By continuing you accept the <Link to="/terms" className="text-brand">terms</Link> and <Link to="/privacy" className="text-brand">privacy notice</Link>.</p>
+          <p className="text-sm text-muted">By continuing you accept the <Link to="/terms" className="text-ink">terms</Link> and <Link to="/privacy" className="text-ink">privacy notice</Link>.</p>
           <Button type="submit">{sent ? 'Verify and continue' : 'Send code'}</Button>
         </form>
       </Card>
