@@ -87,7 +87,15 @@ export default function Layout() {
       )}
 
       <main className="min-h-[70vh]"><Suspense fallback={<Loading variant={shape} />}><div key={pathname} className="fade-in"><Outlet /></div></Suspense></main>
-      <div className="print:hidden"><Footer /></div>
+      <div className="print:hidden hidden lg:block"><Footer /></div>
+      <div className="mx-auto flex flex-col items-center px-4 pb-4 pt-2 text-center text-xs text-muted lg:hidden">
+        <nav aria-label="Footer links" className="flex items-center gap-3">
+          <Link to="/help" className="font-semibold">Help</Link>
+          <Link to="/terms" className="font-semibold">Terms</Link>
+          <Link to="/privacy" className="font-semibold">Privacy</Link>
+        </nav>
+        <p className="mt-1">Demo website with sample data. No real payments are taken.</p>
+      </div>
 
       {toast && <div role="status" className="slide-up fixed inset-x-4 bottom-24 z-30 mx-auto max-w-sm rounded-2xl bg-ink p-4 text-center text-sm text-white lg:bottom-6">{toast}</div>}
 
