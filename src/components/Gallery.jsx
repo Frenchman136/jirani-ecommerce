@@ -7,7 +7,7 @@ export default function Gallery({ item }) {
   const [index, setIndex] = useState(0)
   const dialog = useRef(null)
   const photo = photos[index]
-  const main = <Picture item={{ ...item, photo }} className="h-80 rounded-[2rem] md:h-[28rem]" />
+  const main = <Picture item={{ ...item, photo }} className="h-64 rounded-none md:h-[28rem] md:rounded-[2rem]" />
 
   return (
     <div className="flex flex-col gap-2">

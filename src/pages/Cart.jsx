@@ -52,22 +52,22 @@ export default function Cart() {
       <PageHero eyebrow="Checkout" title="Your cart" text={`${count} ${count === 1 ? 'item' : 'items'} · your payment is held until you are happy`} image="shield3d" tint="apricot" />
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <Card>
-          <h2 className="border-b border-line pb-3 text-xl font-bold tracking-tight">Items ({count})</h2>
+          <h2 className="hidden border-b border-line pb-3 text-xl font-bold tracking-tight md:block">Items ({count})</h2>
           {cart.map((i) => (
-            <div key={i.key} className="flex gap-3 border-b border-line py-4 last:border-0 md:gap-5">
+            <div key={i.key} className="flex gap-3 border-b border-line py-3 last:border-0 md:gap-5 md:py-4">
               <Link to={`/listing/${i.id}`} aria-label={i.name} className="shrink-0">
-                <Picture item={{ ...i, photo: listings.find((l) => l.id === i.id)?.photo }} className="size-20 rounded-2xl md:size-32" />
+                <Picture item={{ ...i, photo: listings.find((l) => l.id === i.id)?.photo }} className="size-16 rounded-2xl md:size-32" />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <div className="flex flex-wrap justify-between gap-x-3">
-                  <Link to={`/listing/${i.id}`} className="font-semibold">{i.name}</Link>
+                  <Link to={`/listing/${i.id}`} className="line-clamp-2 text-sm font-semibold md:text-base">{i.name}</Link>
                   <span className="font-bold">{money(i.price * i.qty)}</span>
                 </div>
                 <p className="text-sm text-muted">{money(i.price)} each{i.option && ` · ${i.optionLabel}: ${i.option}`}</p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
                   <Quantity label={i.name} value={i.qty} onStep={(step) => changeQty(i.key, step)}
                     max={i.stock == null ? null : i.stock - cart.filter((x) => x.id === i.id && x.key !== i.key).reduce((s, x) => s + x.qty, 0)} />
-                  <button className="min-h-11 text-sm text-bad" onClick={() => removeFromCart(i.key)}>Remove</button>
+                  <button className="min-h-9 text-xs text-bad md:min-h-11 md:text-sm" onClick={() => removeFromCart(i.key)}>Remove</button>
                 </div>
               </div>
             </div>
